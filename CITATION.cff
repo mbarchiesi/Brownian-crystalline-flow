@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using this Lean formalization."
+title: "Brownian forcing and nonfattening in crystalline mean curvature flow (Lean formalization)"
+type: software
+authors:
+  - family-names: Barchiesi
+    given-names: Marco
+repository-code: "https://github.com/mbarchiesi/Brownian-crystalline-flow"
+license: Apache-2.0
+keywords:
+  - Lean
+  - Mathlib
+  - Tau Ceti
+  - formal verification
+  - crystalline mean curvature flow
+  - Brownian motion
+  - nonfattening
+preferred-citation:
+  type: unpublished
+  title: "Brownian forcing and nonfattening in crystalline mean curvature flow"
+  authors:
+    - family-names: Barchiesi
+      given-names: Marco
+  year: 2027
+  url: "https://hexagonmath.org/2701.00743v1"
+  notes: "Hexagon preprint 2701.00743v1, posted 1 January 2027"

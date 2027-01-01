@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BCF.theorem11",
+    "BCF.theorem12Family",
+    "BCF.theorem13",
+    "BCF.theorem14",
+    "BCF.theorem15"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

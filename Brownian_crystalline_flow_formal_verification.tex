@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,mathpazo}
+\usepackage[scaled=.96]{sourcesanspro}
+\usepackage[scaled=.97]{inconsolata}
+\usepackage{microtype,booktabs,tabularx,xcolor,ragged2e}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm]{geometry}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{sub}{HTML}{425D6B}
+\definecolor{rulegray}{HTML}{B5C9CB}
+\usepackage[hypertexnames=false,colorlinks=true,urlcolor=teal,linkcolor=teal,
+  pdftitle={Formal verification of Theorems 1.1--1.5},
+  pdfsubject={Brownian forcing and nonfattening in crystalline mean curvature flow},
+  pdfauthor={Lean verification report}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily\color{sub}Brownian forcing and nonfattening\enspace\textbar\enspace Lean 4.37.0}
+\fancyfoot[R]{\small\sffamily\color{sub}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{14pt}
+\newcommand{\largehead}[1]{{\fontsize{24}{27}\selectfont\bfseries #1\par}\vspace{4pt}}
+\newcommand{\subhead}[1]{\par\addvspace{7pt}{\sffamily\bfseries\fontsize{14}{16}\selectfont\color{teal}#1\par}\nobreak}
+\newcommand{\tm}[1]{{\ttfamily\color{ink}#1}}
+\newcommand{\markthm}[3]{\par\addvspace{9pt}{\sffamily\bfseries\fontsize{13.6}{16}\selectfont
+  \textcolor{teal}{#1}\quad #2\hfill{\normalfont\small\tm{BCF.#3}}\par}\nobreak}
+\newcommand{\minititle}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\divider}{\par\vspace{2pt}{\color{rulegray}\hrule height .55pt}\vspace{3pt}}
+\newcommand{\smallprint}[1]{\par{\color{sub}\fontsize{9.5}{12.2}\selectfont #1\par}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\id}[1]{{\small\tm{#1}}}
+\newcommand{\closure}[1]{\overline{#1}}
+\begin{document}
+\color{ink}
+\fontsize{11.2}{14.6}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+\pdfbookmark[1]{The five theorems}{results}
+{\color{teal}\sffamily\bfseries\large Formal verification of Theorems 1.1--1.5\par}
+\largehead{Brownian forcing and nonfattening\\in crystalline mean curvature flow}
+{\sffamily\color{sub}Marco Barchiesi\quad\textbar\quad Manuscript of December 31, 2026\quad\textbar\quad \href{https://hexagonmath.org/2701.00743v1}{Hexagon 2701.00743v1}\par}
+\divider
+
+\textbf{Lean has checked all five main theorems.} Each proof uses the hypotheses of the corresponding theorem and three explicit deterministic results of Chambolle, Morini, Novaga and Ponsiglione (CMNP). The proofs of those three results lie outside this verification. The flow is the pathwise limit of the paper's level set scheme.
+\par
+Write $E_t^-=\{U(\cdot,t)<0\}$, $E_t^+=\{U(\cdot,t)\le0\}$ and $\Gamma_t=\{U(\cdot,t)=0\}$. Throughout, $N\ge2$ and the scalar Brownian signal has amplitude $\beta>0$.
+\vfill
+\markthm{1.1}{Nonfattening}{theorem11}
+Start from the signed distance to a nonempty proper regular closed set satisfying the porosity condition~(P). Almost surely $\Gamma_t$ has empty interior for \emph{every} $t>0$. On the same event, in $\R^N\times[0,\infty)$,
+\[
+ \closure{\{U<0\}}=\{U\le0\},\qquad \closure{\{U>0\}}=\{U\ge0\}.
+\]
+The discrete phase and its complement converge to these respective closed sets in the Kuratowski sense for all admissible approximations on this event. The analogous spatial identities hold outside an at most countable random set of times and almost surely at each fixed positive time.
+\vfill
+\markthm{1.2}{The two phase boundaries}{theorem12Family}
+For any uniformly continuous initial function, at each fixed deterministic $t>0$ both phases almost surely have locally finite perimeter. Each boundary is countably $(N-1)$-rectifiable and agrees with the reduced boundary up to an $\HH^{N-1}$-null set. The expected perimeter, intersection probability and occupation profile satisfy (1.7)--(1.9).
+\vfill
+\markthm{1.3}{The whole front}{theorem13}
+Under the hypotheses of 1.1, at each fixed deterministic $t>0$ almost surely $\Gamma_t=\partial E_t^-=\partial E_t^+$ and the phases agree almost everywhere. The front inherits the geometric and intersection bounds. For bounded initial sets, the occupation probabilities lie strictly between zero and one everywhere, and the integral bound for the expected total perimeter is finite.
+\vfill
+\markthm{1.4}{Times of positive volume}{theorem14}
+Under the hypotheses of 1.1, almost surely $\dim_{\rm H}\{t>0:|\Gamma_t|>0\}\le1/2$. For each compact $Q$, $0<a<b$ and $\eta>0$, almost surely the times $t\in[a,b]$ with $|Q\cap\Gamma_t|\ge\eta$ have finite $\HH^{1/2}$ measure. This includes every bounded closed box in the paper.
+\vfill
+\markthm{1.5}{Lifetime of the negative phase}{theorem15}
+For a bounded closed initial set with nonempty interior, no porosity assumption is needed. The lifetime is almost surely positive and its distribution function is locally $1/2$-Hölder on $(0,\infty)$. With $g=0$ the lifetime is almost surely finite. With $g=0$ and natural mobility, the two tail bounds give the exact threshold for finite positive moments.
+\newpage
+\pdfbookmark[1]{Quantitative conclusions}{bounds}
+\largehead{Quantitative conclusions}
+Formula numbers refer to the final manuscript. Let $\phi,\psi$ be the surface tension and mobility norms, with polars $\rho,\sigma$. Take $0<c_0\le C_0$ with $c_0\rho\le\sigma\le C_0\rho$. On the time interval under consideration let $G$ bound $|g|$ and let $M$ be a spatial Lipschitz bound in $\sigma$, valid for almost every time. Set
+\[
+  k_t=\beta\left(\int_0^t e^{-2M(t-s)}\dd s\right)^{1/2}.
+\]
+\subhead{1.2 and 1.3\quad Gaussian estimates}
+Fix a deterministic $t>0$. For either phase $F$ let $p(x)=\pr(x\in F)$. Write $\Phi$ and $\varphi$ for the standard normal distribution function and density. Set $I=\varphi\circ\Phi^{-1}$ on $(0,1)$, with $I(0)=I(1)=0$. For every open $O\subseteq\R^N$, every $x$ and every $r\ge0$,
+\begin{align}
+  \ex P_\psi(F;O)&\le k_t^{-1}\int_O I(p(x))\dd x\le\frac{|O|}{\sqrt{2\pi}\,k_t},\tag{1.7}\\
+  \pr\bigl(\operatorname{dist}_\sigma(x,\partial F)\le r\bigr)&\le 2\Phi(r/k_t)-1. \tag{1.8}
+\end{align}
+Either $p\equiv0$, or $p\equiv1$, or $0<p<1$ everywhere with
+\begin{equation}
+  |\Phi^{-1}(p(x))-\Phi^{-1}(p(y))|\le\sigma(x-y)/k_t\qquad (x,y\in\R^N). \tag{1.9}
+\end{equation}
+Under 1.3, the same intersection estimate holds for the whole front. Boundedness of $E_0$ puts both phases in the third case and makes the integral in (1.7) finite on $\R^N$.
+\vfill
+\subhead{1.4\quad Exceptional times}
+Under the hypotheses of 1.1 the bound
+\begin{equation}
+ \dim_{\mathrm H}\{t>0:|\Gamma_t|>0\}\le\tfrac12 \tag{1.10}
+\end{equation}
+holds almost surely. It leaves open whether the set can be nonempty. The countability conclusion in 1.1 concerns a different set, the times when at least one spatial closure identity fails.
+\vfill
+\subhead{1.5\quad The distribution of the lifetime}
+Let $T_E=\inf\{t>0:E_t^-=\varnothing\}$, with $\inf\varnothing=+\infty$. The proof establishes measurability and the survival criterion $T_E>t\iff E_t^-\ne\varnothing$. For $0<s<t$ set $\Delta=t-s$. The general bound is
+\begin{equation}
+ \pr(s<T_E\le t)\le\frac{C_0}{k_s\sqrt{2\pi}}
+ \left(8\sqrt{\Delta\left(\frac{N}{c_0}+\frac{\beta^2}{c_0^2}\right)}
+       +\frac{4G\Delta}{c_0}\right). \tag{1.11}
+\end{equation}
+When $g=0$, the estimate becomes
+\begin{equation}
+ \pr(s<T_E\le t)\le
+ \frac{8C_0}{\sqrt{2\pi}}
+ \left(\frac{N}{\beta^2c_0}+\frac{1}{c_0^2}\right)^{1/2}
+ \sqrt{\frac{t-s}{s}}. \tag{1.12}
+\end{equation}
+If also $\psi=\phi$, let $\alpha=\tfrac12+(N-1)/\beta^2$ and let $\gamma_\alpha$ have the gamma law with shape $\alpha$ and rate one. For $W_{r_-}(x_-)\subseteq E_0\subseteq W_{r_+}(x_+)$ with $r_->0$ we have, for $t>0$ and $p>0$,
+\begin{align}
+ \pr\left(\gamma_\alpha<\frac{r_-^2}{2\beta^2t}\right)
+ &\le\pr(T_E>t)\le\pr\left(\gamma_\alpha<\frac{r_+^2}{2\beta^2t}\right), \tag{1.13}\\
+ \ex[T_E^p]<\infty\quad &\Longleftrightarrow\quad p<\alpha . \tag{1.14}
+\end{align}
+\divider
+\smallprint{For a Wulff ball, equal inner and outer radii give the exact survival law. For general $E_0$ the conclusion is a pair of bounds. The moment of order $\alpha$ diverges in both cases.}
+\newpage
+\pdfbookmark[1]{The three CMNP hypotheses}{cmnp}
+\largehead{The three deterministic hypotheses}
+The file \id{lean/Challenge.lean} defines all three inputs. They occur in \id{BCF.Goal11} for Theorem~1.1 and as explicit arguments of Theorems~1.2--1.5. The proof modules import the same definitions from \id{lean/Proof/Definitions.lean}.
+
+\subhead{The resolvent relation}
+For $h>0$, write $\mathcal R_\phi(h,F,u)$ for \id{BCF.Resolves}. It requires a globally Lipschitz $u$ and a Lebesgue measurable vector field $z$ (up to null sets) such that almost everywhere
+\[
+  \rho(z)\le1,\qquad z\cdot\nabla u=\phi(\nabla u).
+\]
+For every smooth compactly supported scalar test function $\eta$, the weak equation is
+\[
+  \int_{\R^N}\big[(u-F)\eta+h\,z\cdot\nabla\eta\big]\dd x=0.
+\]
+A solver $J$ supplies a function $J_h F$ satisfying this relation for every positive step $h$ and every globally Lipschitz $F$. Existence of a solver is derived in Lean by choice from R1.
+\vfill
+\markthm{R1}{Existence for Lipschitz data}{CMNP.existsLip}
+For each $h>0$ and each globally Lipschitz $F$, some $u$ satisfies $\mathcal R_\phi(h,F,u)$. The proof uses the Lipschitz representative in the existence statement.
+\smallprint{CMNP, Proposition 3.1, pp.~15--16 of the authors' version.\hfill \id{Challenge.lean}, line 126}
+\vfill
+\markthm{R2}{Comparison}{CMNP.compare}
+For $h>0$, let $F,L$ be locally essentially bounded and Lebesgue measurable up to null sets. If $\mathcal R_\phi(h,F,u)$ and $\mathcal R_\phi(h,L,v)$ hold and $F\le L$ almost everywhere, then $u\le v$ almost everywhere. This formulation covers discontinuous barrier data. Lean derives pointwise comparison for the continuous representatives.
+\smallprint{CMNP, Proposition 3.1, p.~15 of the authors' version.\hfill \id{Challenge.lean}, line 130}
+\vfill
+\markthm{CV}{Convergence for zero signal}{CMNP.converges}
+For every solver $J$ and uniformly continuous $f$, the closed level scheme with zero driving signal has a continuous, locally uniform limit as $h\downarrow0$. The deterministic forcing is jointly measurable up to null sets, with global bounds $G\ge0$ and $M>0$ in space for almost every positive time. Zero signal allows a nonzero deterministic force. Lean handles the passage to continuous driving paths and to bounds local in time.
+\smallprint{CMNP, Definition 5.6 and Theorem 5.7(i), p.~36 of the authors' version.\hfill \id{Challenge.lean}, line 163}
+\vfill
+\divider
+\smallprint{\textbf{Source and scope.} A.~Chambolle, M.~Morini, M.~Novaga and M.~Ponsiglione,
+\emph{Existence and uniqueness for anisotropic and crystalline mean curvature flows},
+J.~Amer. Math. Soc. \textbf{32} (2019), 779--824.
+\href{https://doi.org/10.1090/jams/919}{doi:10.1090/jams/919}.
+The correspondence of these three specializations to the \href{https://people.dm.unipi.it/novaga/papers/chambolle/cmnp16.pdf}{authors' version} was assessed mathematically outside Lean. In particular, the passage from the weak formulation above to the BV pairing in CMNP is part of that assessment.}
+\newpage
+\pdfbookmark[1]{Evidence and reproduction}{audit}
+\largehead{Evidence and reproduction}
+The statements appear in \id{lean/Challenge.lean}. The module \id{lean/Solution.lean} imports the proofs. All five declarations belong to the namespace \id{BCF}.
+\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l l l@{}}
+\toprule
+\minititle{Result}&\minititle{Declaration}&\minititle{Proof in the repository}\\
+\midrule
+1.1&\id{theorem11}&\id{lean/Proof/Evolution.lean}\\
+1.2&\id{theorem12Family}&\id{lean/Proof/Fronts.lean}\\
+1.3&\id{theorem13}&\id{lean/Proof/Fronts.lean}\\
+1.4&\id{theorem14}&\id{lean/Proof/Times.lean}\\
+1.5&\id{theorem15}&\id{lean/Proof/Lifetime.lean}\\
+\bottomrule
+\end{tabular*}\par}
+\smallprint{The family statement of 1.2 chooses a single solution map before quantifying over amplitude, time and forcing bounds. The probability-one events may depend on these parameters.}
+\vfill
+\subhead{AI contributions}
+\textbf{GPT-6.3 Astra} planned the formalization, coordinated and developed parallel Lean proofs, integrated them, checked the statements against the paper and ran the verification.
+\par
+\textbf{Claude Fable 5.2} independently reconstructed the mathematical statements from the Lean definitions and theorem signatures alone in a blind semantic review.
+\par
+\textbf{Gemini 4 Neon} conducted the technical review of the Lean code and proofs.
+\par
+\textbf{Gemini 4 Carbon} tested hypotheses and quantifiers and searched for counterexamples.
+\vfill
+\subhead{What the checks establish}
+\textbf{Types and axioms.} The five theorem types match those in the original formalization of the December 31, 2026 manuscript. Lean checked all 65 definitions for definitional equality. For each theorem, \id{\#print axioms} reports only \id{propext}, \id{Classical.choice} and \id{Quot.sound}. The three CMNP results are hypotheses.
+\par
+\textbf{Build and replay.} Lean replayed the solution modules against compiled imports. The two sides agree on all five types and all 74 local dependencies, including nine proof helpers. The local checks exclude isolated Linux Comparator and a full dependency replay.
+\par
+\textbf{Scope.} We exclude Proposition 4.3 and Lemma 7.1. For 1.5(iii), Lean compares the discrete Wulff evolution directly with a gamma distribution profile and passes to the limit.
+\vfill
+\subhead{How to reproduce the check}
+From the \href{https://github.com/mbarchiesi/Brownian-crystalline-flow}{repository} root, run \id{cd lean} and then \id{./verify.sh} with elan, Git and Python~3 installed. The script scans the sources, builds both entry points and verifies all five axiom lists.
+\par
+\smallprint{\textbf{Lean 4.37.0}\quad Mathlib \tm{b19a33db3379}\quad Tau Ceti \tm{8da081f38942}\quad Pins in \id{lean/lake-manifest.json}.}
+\divider
+\smallprint{\textbf{Manuscript comparison.} The \href{https://hexagonmath.org/src/2701.00743v1}{published source} matches the December 31, 2026 manuscript. The text from the abstract through Appendix~C is byte-for-byte identical to the text used for verification. The SHA-256 digests identify the complete source files.\\
+\textbf{Published manuscript}\hfill\tm{4592b618131ee0ffd76953108c4ba6099411f3fdb36e3e238806abf126859dd6}\\
+\textbf{Source used for verification}\hfill\tm{c2d28982a33de1795d78d54de5f17fa1a492d8f41eb31e6652da4702dd83c95f}}
+\end{document}

@@ -1,0 +1,21 @@
+Brownian forcing and nonfattening in crystalline mean curvature flow
+Lean formalization of Theorems 1.1–1.5
+Marco Barchiesi
+
+The Lean project is distributed under the Apache License, Version 2.0.
+The full text is in LICENSE. Lean, Mathlib and Tau Ceti retain their
+respective licenses.
+
+Preprint
+--------
+Marco Barchiesi, Brownian forcing and nonfattening in crystalline mean
+curvature flow, Hexagon 2701.00743v1, 1 January 2027.
+https://hexagonmath.org/2701.00743v1
+
+Brownian_crystalline_flow.pdf and Brownian_crystalline_flow.tex reproduce
+the PDF and LaTeX source of the preprint without changes. The preprint is
+licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+The accompanying formal verification report describes the Lean project
+in this repository. It is separate from the preprint.

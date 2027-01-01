@@ -1,0 +1,16 @@
+name = "BrownianCrystallineFlow"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Proof"
+
+[[lean_lib]]
+name = "Solution"

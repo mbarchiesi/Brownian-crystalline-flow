@@ -1,0 +1,238 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Brownian forcing and nonfattening in crystalline mean curvature flow"
+  description: >-
+    A single Brownian motion drives anisotropic mean curvature flow with arbitrary
+    norms for surface tension and mobility. For a prescribed regular closed set
+    with uniformly porous boundary, the front almost surely has empty interior at
+    every positive time. At each fixed positive time the whole front is almost
+    surely rectifiable and has zero volume. The proofs also give Gaussian
+    perimeter estimates for general uniformly continuous initial data,
+    a Hausdorff dimension bound for times of positive front volume and, for bounded
+    closed data with nonempty interior, lifetime estimates for the negative
+    phase. With zero deterministic forcing and natural mobility, the proofs
+    identify the exact threshold for finite positive moments. Each theorem takes
+    three deterministic results of Chambolle, Morini, Novaga and Ponsiglione
+    (CMNP) as explicit hypotheses.
+  authors: ["Marco Barchiesi"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Marco Barchiesi"]
+
+classification:
+  arxiv: ["math.AP", "math.PR"]
+  msc2020: ["53E10", "60H15", "49Q20", "35K93", "60J65"]
+
+sources:
+  - title: "Brownian forcing and nonfattening in crystalline mean curvature flow"
+    authors: ["Marco Barchiesi"]
+    id: "https://hexagonmath.org/2701.00743v1"
+    type: "paper"
+    location: >-
+      Hexagon 2701.00743v1, posted 1 January 2027, Theorems 1.1–1.5.
+      Brownian_crystalline_flow.tex and Brownian_crystalline_flow.pdf at the repository root.
+    relationship: "formalizes"
+    note: >-
+      The published LaTeX source matches the December 31, 2026 manuscript
+      byte for byte. The text from the abstract through
+      Appendix C agrees with the version used for Lean verification.
+      The SHA-256 digest of Brownian_crystalline_flow.tex is
+      4592b618131ee0ffd76953108c4ba6099411f3fdb36e3e238806abf126859dd6.
+    author_endorsement: "participated"
+  - title: "Existence and uniqueness for anisotropic and crystalline mean curvature flows"
+    authors: ["Antonin Chambolle", "Massimiliano Morini", "Matteo Novaga", "Marcello Ponsiglione"]
+    id: "https://doi.org/10.1090/jams/919"
+    type: "paper"
+    location: >-
+      Journal of the American Mathematical Society 32 (2019), 779–824.
+      Proposition 3.1, Definition 5.6 and Theorem 5.7(i).
+    relationship: "background"
+    note: >-
+      Proposition 3.1 supplies resolvent existence for globally Lipschitz data
+      (BCF.CMNP.existsLip) and almost everywhere comparison for locally
+      essentially bounded data (BCF.CMNP.compare). Theorem 5.7(i) supplies
+      locally uniform convergence of the deterministic scheme of Definition 5.6
+      for uniformly continuous initial data, globally bounded forcing with a
+      uniform spatial Lipschitz bound and zero driving signal
+      (BCF.CMNP.converges). The argument identifying these specializations
+      with CMNP, including the weak formulation of the resolvent, is external
+      to Lean.
+
+related_formalizations:
+  - id: "sha256:c78109857da276bf1edc3db7cb87b5a81019d1c80331b965df66a678c2384835"
+    relationship: "builds-on"
+    note: >-
+      The digest identifies the original Lean formalization of the
+      December 31, 2026 manuscript. This repository contains the
+      proofs reorganized into modules, with explicit public imports and
+      public lemmas in place of some library unfoldings. The five statements
+      and all 65 definitions used in them match the original formalization.
+
+status:
+  scope: >-
+    The formalization covers all conclusions of Theorems 1.1–1.5 for the
+    pathwise limit of the level set scheme in Section 2. All five statements
+    quantify over the three CMNP hypotheses described above. The proofs of those inputs
+    lie outside this project. The project does not cover every auxiliary
+    argument or application in the article. In particular it omits the
+    sharpness result of Proposition 4.3 and the continuous radius analysis
+    of Lemma 7.1. The five intentional theorem placeholders are confined to
+    Challenge.lean. The solution has none.
+  # The counts concern the Solution. Challenge contains five theorem placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "BCF.theorem11"
+      file: "Proof/Evolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "BCF.theorem12Family"
+      file: "Proof/Fronts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "BCF.theorem13"
+      file: "Proof/Fronts.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "BCF.theorem14"
+      file: "Proof/Times.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - declaration: "BCF.theorem15"
+      file: "Proof/Lifetime.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6.3 Astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Astra coordinated parallel Lean proof development, planned the
+        mathematics, searched Mathlib and Tau Ceti, integrated the proofs
+        and ran the Lean checks. The project uses Lean 4.37.0 and Lake
+        with pinned dependencies.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Local Lean builds on macOS arm64 with shared dependency caches"
+      prompting_notes: >-
+        The author requested all conclusions of each headline theorem,
+        explicit documentation of each deterministic CMNP input and no
+        additional external mathematical assumptions. The workflow required
+        library searches, independent reconstruction of statements and
+        adversarial review.
+    - method: "agent"
+      models: ["Claude Fable 5.2", "Gemini 4 Neon", "Gemini 4 Carbon", "Claude Opus 5.6"]
+      framework: "External model reviews coordinated through Codex"
+      tool_setup: >-
+        Separate review passes addressed the mathematical meaning of the
+        statements, the Lean proofs and possible mathematical objections.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "Remote model inference, hardware not recorded"
+      prompting_notes: >-
+        The blind semantic review used Lean definitions and theorem signatures
+        alone. Technical and adversarial reviews examined the relevant proofs,
+        hypotheses, quantifiers and potential counterexamples.
+  spend_usd: "not tracked"
+  notes: >-
+    Marco Barchiesi proposed the problem, supplied literature, directed the
+    investigation and chose the results to include. As described in the
+    manuscript, GPT-6.3 Astra developed the mathematical results and proofs
+    in December 2026. Claude Fable 5.2 and Gemini 4 Carbon assisted with
+    manuscript preparation and revision. The author directed the subsequent
+    formalization and review.
+
+fidelity:
+  divergences: >-
+    The three CMNP inputs remain explicit premises. No weakening of the five
+    conclusions is known. Theorem 1.4 gives the local Hausdorff measure bound
+    for arbitrary compact sets, including the bounded closed boxes in the
+    paper. For Theorem 1.5(iii), Lean compares the discrete Wulff evolution
+    directly with a gamma survival profile and passes to the limit, bypassing
+    the continuous radius argument in Lemma 7.1.
+
+review:
+  status: "agent-reviewed"
+  reviewers: ["Claude Fable 5.2", "Gemini 4 Neon", "Gemini 4 Carbon", "Claude Opus 5.6"]
+  notes: >-
+    Claude Fable 5.2 performed independent blind semantic review. Gemini 4
+    Neon reviewed the Lean development and Gemini 4 Carbon performed
+    adversarial mathematical review. Claude Opus 5.6 also assisted with
+    technical review. In the original formalization, type checks, axiom reports
+    and kernel replay covered all five headline declarations.
+    For this module layout local checks compared the five
+    types and all local declarations used by them. Lean checked the tests
+    and axiom lists and replayed the proof modules against compiled imports.
+    No independent human certification or registry acceptance is claimed.
+
+alignment:
+  namespace: "BCF"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "BCF.theorem11"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For signed distance to a nonempty proper regular closed set satisfying
+        (P), one event of probability one gives empty front interior at every
+        positive time, both space-time closure identities and Kuratowski
+        convergence of the phase and its complement for all admissible
+        approximations. The spatial identities hold outside an at most
+        countable random set of times and almost surely at each fixed
+        positive time.
+    - source: "Theorem 1.2"
+      lean: "BCF.theorem12Family"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For uniformly continuous initial data, at each fixed positive time
+        both phases almost surely have locally finite perimeter. Their
+        boundaries are countably rectifiable and agree with the respective
+        reduced boundaries up to Hausdorff null sets in dimension N−1.
+        Equations (1.7)–(1.9) give the expected anisotropic perimeter,
+        intersection probability and occupation profile bounds.
+    - source: "Theorem 1.3"
+      lean: "BCF.theorem13"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Under the assumptions of Theorem 1.1, at each fixed positive time
+        almost surely the phases agree almost everywhere and their boundaries
+        both equal the front. The geometric and intersection bounds apply to
+        the whole front. Bounded initial sets give strictly intermediate
+        occupation probabilities everywhere and a finite integral bound for
+        the expected total perimeter.
+    - source: "Theorem 1.4"
+      lean: "BCF.theorem14"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Under the assumptions of Theorem 1.1, almost surely the times of
+        positive front volume have Hausdorff dimension at most one half.
+        For each compact spatial set, compact positive time interval and
+        positive volume threshold, the times when the local volume reaches
+        or exceeds the threshold almost surely have finite one-half-dimensional
+        Hausdorff measure.
+    - source: "Theorem 1.5"
+      lean: "BCF.theorem15"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        For bounded closed initial sets with nonempty interior, without any
+        porosity assumption, the negative phase has almost surely positive
+        lifetime. Its distribution function is locally 1/2-Hölder on positive
+        times by (1.11). With zero deterministic forcing the lifetime is almost
+        surely finite and satisfies (1.12). Under natural mobility as well,
+        the gamma tail bounds (1.13) give (1.14). A moment of order p > 0
+        is finite exactly when p < 1/2 + (N−1)/β².
+
+acknowledgements: >-
+  The formalization uses Lean, Mathlib and Tau Ceti. The author acknowledges
+  a grant of access to OpenAI models through the ChatGPT for Academic
+  Researchers program.

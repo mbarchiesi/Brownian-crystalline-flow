@@ -1,0 +1,51 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths: ['lean/**', '.github/workflows/ci.yml']
+  pull_request:
+    paths: ['lean/**', '.github/workflows/ci.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        working-directory: lean
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+
+      - name: Check the source files before fetching dependencies
+        run: |
+          ./verify.sh --scan-only
+          ./tests/verify.sh
+
+      - name: Set up the pinned toolchain and Mathlib cache
+        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        with:
+          lake-package-directory: lean
+          auto-config: false
+          build: false
+          use-mathlib-cache: true
+          use-github-cache: false
+
+      - name: Fetch the Tau Ceti cache
+        run: lake cache get --package=TauCeti
+
+      - name: Build and verify Theorems 1.1–1.5
+        run: |
+          ./verify.sh
+          git diff --exit-code -- lean-toolchain lake-manifest.json

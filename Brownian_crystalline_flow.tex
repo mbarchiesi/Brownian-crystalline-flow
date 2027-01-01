@@ -1,0 +1,1880 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[margin=30mm,top=29mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{24,66,100}
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=navy,
+ pdftitle={Brownian forcing and nonfattening in crystalline mean curvature flow},
+ pdfauthor={Marco Barchiesi}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+\newtheorem{example}[theorem]{Example}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\K}{\mathcal K}
+\newcommand{\B}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}[1]{\overline{#1}}
+\newcommand{\sphi}{\varphi}
+\newcommand{\dd}{\,\mathrm d}
+
+\newcommand{\loc}{\mathrm{loc}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Div}{div}
+\DeclareMathOperator{\Lip}{Lip}
+\DeclareMathOperator{\Int}{int}
+\newcommand{\cpath}{\mathcal C_0}
+\newcommand{\schem}{S_h^w}
+\newcommand{\gdist}{\operatorname{dist}_{\sigma}}
+
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\begin{document}
+\title[Brownian forcing and nonfattening]{Brownian forcing and nonfattening\\ in crystalline mean curvature flow}
+\author{Marco Barchiesi}
+\date{December 31, 2026}
+\subjclass[2020]{Primary 53E10, 60H15. Secondary 49Q20, 35K93, 60J65}
+\keywords{Crystalline mean curvature flow, Brownian forcing, regularization by noise, fattening, minimizing movements, anisotropic perimeter}
+
+\begin{abstract}
+We study anisotropic mean curvature flow driven by a single Brownian motion, with arbitrary norms for surface tension and mobility and a bounded, spatially Lipschitz deterministic forcing. For a prescribed regular closed set with uniformly porous boundary, we prove that almost surely the front has empty interior at every positive time. This applies both to two squares touching at a corner and to a smooth surface in three dimensions, which fatten under the corresponding unforced flows. The times at which the front has positive volume have Hausdorff dimension at most $1/2$.
+
+For any uniformly continuous initial function, both phase boundaries are almost surely rectifiable at each fixed deterministic time $t>0$. A Gaussian coordinate yields sharp bounds for the expected local perimeter and the probability that a ball meets the boundary. In particular, a stationary configuration of infinite local perimeter acquires finite expected local perimeter. For bounded closed sets with nonempty interior we prove that the distribution function of the extinction time of the negative phase is locally $1/2$-H\"older on $(0,\infty)$. With natural mobility and no deterministic forcing we determine exactly which positive moments of this time are finite.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Uniqueness of the level set function does not prevent its zero level from developing interior. The deterministic theory excludes this phenomenon, called fattening, for all but countably many levels~\cite{CMP,CMNP}. When we prescribe the initial interface, however, we have no freedom to choose the level.
+
+Consider, for instance, two squares touching at a corner. For the planar crystalline flow with square Wulff shape the interface fattens immediately~\cite[Figure~3]{GP}. Fattening can occur even for a smooth compact surface in $\R^3$ evolving by ordinary mean curvature, as Ilmanen and White~\cite{IW} have shown. In both examples we keep the initial interface fixed and add a single Brownian signal acting on the entire front. For each positive amplitude, however small, the interface almost surely never fattens.
+
+Our first theorem covers both examples and allows arbitrary norms for the surface tension and the mobility. Noise can also reduce the perimeter. In Section~\ref{sec:examples} we exhibit a stationary front and a family of bounded polygons for which the expected local perimeter under Brownian forcing is strictly smaller than the unforced one.
+
+\subsection{The equation}
+Let $N\ge2$ and let $\phi,\psi$ be norms on $\R^N$, representing the surface tension and the mobility. Neither norm need be differentiable or strictly convex. We write
+\[
+ \rho=\phi^\circ,\qquad \sigma=\psi^\circ,\qquad
+ W_R(x)=\{y:\rho(y-x)\le R\},
+\]
+where $\circ$ denotes polarity. Thus $W_1(0)$ is the Wulff shape of $\phi$ and $W_R(x)=x+RW_1(0)$ is a closed $\rho$-ball. We measure distances between phases in the norm $\sigma$. The signed distance to a nonempty proper set $P$ is
+\[
+ s_P(x)=\gdist(x,P)-\gdist(x,P^c).
+\]
+Let $B$ be a standard real Brownian motion and fix $\beta>0$. The deterministic forcing $g(x,t)$ is jointly measurable. On each finite time interval we assume
+\begin{equation}\label{eq:g}
+ |g(x,t)|\le G,\qquad |g(x,t)-g(y,t)|\le M\sigma(x-y)
+\end{equation}
+for almost every $t$, simultaneously for all $x,y$, with finite constants $G,M\ge0$. In each estimate we fix such constants on the entire interval in use. The initial function $f$ is uniformly continuous. The initial data, the norms, $g$ and $\beta$ are fixed and deterministic.
+
+We use the convention that the signed distance is negative in the interior of the initial set. The formal equation is
+\begin{equation}\label{eq:spde}
+ \mathrm d U=\psi(\nabla U)(\Div z+g)\dd t
+       +\beta\psi(\nabla U)\circ\mathrm dB_t,\qquad
+ z\in\partial\phi(\nabla U),\quad U(\cdot,0)=f .
+\end{equation}
+An increasing signal moves a flat front inwards. In Section~\ref{sec:limit} we define $U=S^{\beta B,g}f$ by uniform approximation of the signal and prove that the implicit scheme using the Brownian increments directly has the same limit. For $t>0$ we denote by $E_t^-$ the negative phase, by $E_t^+$ the nonpositive phase and by $\Gamma_t$ the front, that is,
+\[
+ E_t^-=\{U(\cdot,t)<0\},\qquad E_t^+=\{U(\cdot,t)\le0\},\qquad
+ \Gamma_t=\{U(\cdot,t)=0\}.
+\]
+
+\subsection{A prescribed initial interface}
+Let $E_0$ be a nonempty proper regular closed set, that is, $E_0=\cl{\Int E_0}$, and take $f=s_{E_0}$. Our hypothesis is uniform porosity of $\partial E_0$. For some $c,d_0>0$ we require
+\begin{equation*}\tag{P}\label{eq:por}
+ \forall x\in\R^N,\quad 0<d<d_0,\quad
+ \exists z\in\R^N:\quad \sigma(z-x)\le d,\qquad |s_{E_0}(z)|\ge cd .
+\end{equation*}
+It suffices to find a ball on at least one side of the interface. The side may depend on the point and the scale. The closures of bounded Lipschitz domains satisfy~\eqref{eq:por} by the cone property. Self-contact and unbounded sets are allowed.
+
+\begin{theorem}[Nonfattening]\label{th:main}
+Let $E_0$ be a nonempty proper regular closed set satisfying~\eqref{eq:por}, and take $f=s_{E_0}$. Then the following assertions hold.
+
+\smallskip
+\noindent\textup{(i)} With probability one,
+\begin{equation}\label{eq:nf}
+ \Int_{\R^N}\Gamma_t=\varnothing\qquad\text{for every }t>0 .
+\end{equation}
+On this event, in $\R^N\times[0,\infty)$,
+\begin{equation}\label{eq:closure}
+ \cl{\{U<0\}}=\{U\le0\},\qquad \cl{\{U>0\}}=\{U\ge0\}.
+\end{equation}
+
+\smallskip
+\noindent\textup{(ii)} On the same event, the discrete phase at level zero and its complement converge in space-time in the Kuratowski sense to the respective closed sets in~\eqref{eq:closure}, along every vanishing sequence of time steps and every locally uniform approximation of the signal. This holds for the closed and strict updates and for every measurable intermediate choice satisfying the pointwise inclusions in Section~\ref{sec:scheme}.
+
+\smallskip
+\noindent\textup{(iii)} Almost surely the spatial identities
+\begin{equation}\label{eq:slice}
+ \cl{E_t^-}=E_t^+,\qquad \cl{\{U(\cdot,t)>0\}}=\{U(\cdot,t)\ge0\}
+\end{equation}
+hold outside an at most countable random set of times. Moreover, for each fixed deterministic $t>0$ they hold almost surely.
+\end{theorem}
+
+The distinction between \textup{(i)} and \textup{(iii)} is necessary. For bounded $E_0$ and $g=0$, almost surely $E_t^-$ is empty at its extinction time while $\Gamma_t$ is still nonempty. The first identity in~\eqref{eq:slice} then fails, even though~\eqref{eq:nf} holds.
+
+\subsection{Perimeter and rectifiability}
+We denote the Lebesgue measure of a set $F$ by $|F|$. For an open set $O$, let $P_\psi(F;O)$ denote the anisotropic perimeter with integrand $\psi$, given for sets of locally finite perimeter by
+\[
+ P_\psi(F;O)=\int_{O\cap\partial^*F}\psi(\nu_F)\dd\HH^{N-1}.
+\]
+Here $\partial^*F$ is the reduced boundary and $\nu_F$ is the measure-theoretic exterior unit normal. Countable $(N-1)$-rectifiability is understood up to an $\HH^{N-1}$-null set. We write $\Phi$ and $\sphi$ for the standard normal distribution function and density. Set
+\[
+ I(p)=\sphi(\Phi^{-1}(p)),\qquad I(0)=I(1)=0.
+\]
+The spatial Lipschitz constant of $g$ enters through the scale
+\begin{equation}\label{eq:kt}
+ k_t=\beta\left(\int_0^t e^{-2M(t-s)}\dd s\right)^{1/2}
+ =\begin{cases}
+ \beta\sqrt{(1-e^{-2Mt})/(2M)},&M>0,\\
+ \beta\sqrt t,&M=0.
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[The two phase boundaries]\label{th:geometry}
+Let $f$ be any uniformly continuous function on $\R^N$ and fix a deterministic $t>0$. For either $F=E_t^-$ or $F=E_t^+$ write $p(x)=\PP(x\in F)$. Almost surely $F$ has locally finite perimeter, $\partial F$ is countably $(N-1)$-rectifiable and $\HH^{N-1}(\partial F\mathbin{\triangle}\partial^*F)=0$. For every open $O\subset\R^N$,
+\begin{equation}\label{eq:per}
+ \EE P_\psi(F;O)\le k_t^{-1}\int_O I(p(x))\dd x
+ \le \frac{|O|}{\sqrt{2\pi}\,k_t}.
+\end{equation}
+For $x\in\R^N$ and $r\ge0$,
+\begin{equation}\label{eq:tube}
+ \PP\big(\gdist(x,\partial F)\le r\big)\le 2\Phi(r/k_t)-1 .
+\end{equation}
+Either $p$ is identically zero or one, or $0<p<1$ everywhere and
+\begin{equation}\label{eq:profile}
+ |\Phi^{-1}(p(x))-\Phi^{-1}(p(y))|\le\sigma(x-y)/k_t\qquad(x,y\in\R^N).
+\end{equation}
+\end{theorem}
+
+For $\psi=\phi$ the perimeter in~\eqref{eq:per} is the surface energy. No initial perimeter bound is required. Theorem~\ref{th:geometry} concerns each phase boundary separately. For instance, if $f\equiv0$, both boundaries are empty while $\Gamma_t=\R^N$.
+
+\begin{theorem}[The whole front]\label{th:front}
+Under the hypotheses of Theorem~\ref{th:main}, at each fixed deterministic $t>0$ almost surely
+\[
+ \Gamma_t=\partial E_t^-=\partial E_t^+ .
+\]
+Thus the rectifiability and intersection bounds of Theorem~\ref{th:geometry} apply to $\Gamma_t$, and both phases agree up to a Lebesgue null set. If $E_0$ is bounded, $0<p(x)<1$ everywhere and the first upper bound in~\eqref{eq:per} is finite on $\R^N$. In particular the total perimeter has finite expectation.
+\end{theorem}
+
+Almost surely, at every positive time satisfying~\eqref{eq:slice}, the discrete fronts converge to $\Gamma_t$ in the sense of Kuratowski, even along varying observation times (Corollary~\ref{cor:front}). For all the approximations in Theorem~\ref{th:main} we also obtain almost sure $L^1_{\loc}$ convergence of the phase indicators in space-time (Corollary~\ref{cor:L1}).
+
+\begin{theorem}[Times of positive volume]\label{th:time}
+Under the hypotheses of Theorem~\ref{th:main}, almost surely
+\begin{equation}\label{eq:dimension}
+ \dim_{\mathrm H}\{t>0:|\Gamma_t|>0\}\le \tfrac12 .
+\end{equation}
+For any bounded closed box $Q$, $0<t_0<T$ and $\eta>0$, the times $t\in[t_0,T]$ with $|Q\cap\Gamma_t|\ge\eta$ have finite $\HH^{1/2}$ measure almost surely.
+\end{theorem}
+
+The exceptional sets in~\eqref{eq:slice} and~\eqref{eq:dimension} concern different properties. Empty interior allows positive volume, even when both signs approach every point of the front. We leave open whether the set in~\eqref{eq:dimension} can be nonempty.
+
+\subsection{Extinction}
+The Gaussian coordinate used to estimate the perimeter also controls the probability of extinction in a short time interval. Since we need only the negative phase, we can dispense with the porosity assumption.
+\begin{theorem}[Lifetime of the negative phase]\label{th:ext}
+Let $E_0\subset\R^N$ be bounded and closed with nonempty interior, and take $f=s_{E_0}$. Let $T_E=\inf\{t>0:E_t^-=\varnothing\}$, with $\inf\varnothing=+\infty$. Let $0<c_0\le C_0$ satisfy $c_0\rho\le\sigma\le C_0\rho$. For $0<s<t$ we put $\Delta=t-s$.
+
+\smallskip
+\noindent\textup{(i)} We have $T_E>0$ almost surely and
+\begin{equation}\label{eq:forcedholder}
+ \PP(s<T_E\le t)\le\frac{C_0}{k_s\sqrt{2\pi}}
+ \left(8\sqrt{\Delta\left(\frac{N}{c_0}+\frac{\beta^2}{c_0^2}\right)}
+       +\frac{4G\Delta}{c_0}\right).
+\end{equation}
+In particular the distribution function is locally $1/2$-H\"older on $(0,\infty)$.
+
+\smallskip
+\noindent\textup{(ii)} If $g=0$, then $T_E<\infty$ almost surely and
+\begin{equation}\label{eq:holder}
+ \PP(s<T_E\le t)\le
+ \frac{8C_0}{\sqrt{2\pi}}
+ \left(\frac{N}{\beta^2c_0}+\frac{1}{c_0^2}\right)^{1/2}
+ \sqrt{\frac{t-s}{s}} .
+\end{equation}
+
+\smallskip
+\noindent\textup{(iii)} Assume that $g=0$ and that the mobility is the natural one, $\psi=\phi$. Let
+\[
+ \alpha=\frac12+\frac{N-1}{\beta^2}
+\]
+and let $\gamma_\alpha$ have the gamma distribution with shape $\alpha$ and rate one. If $W_{r_-}(x_-)\subset E_0\subset W_{r_+}(x_+)$ with $r_->0$, then for all $t>0$
+\begin{equation}\label{eq:tails}
+ \PP\left(\gamma_\alpha<\frac{r_-^2}{2\beta^2t}\right)
+ \le\PP(T_E>t)\le
+ \PP\left(\gamma_\alpha<\frac{r_+^2}{2\beta^2t}\right).
+\end{equation}
+In particular, for $p>0$,
+\begin{equation}\label{eq:moments}
+ \EE T_E^p<\infty\quad\Longleftrightarrow\quad p<\alpha .
+\end{equation}
+\end{theorem}
+
+For $E_0=W_r(x)$ we may take $r_-=r_+=r$ in part~\textup{(iii)}. The bounds in~\eqref{eq:tails} coincide. We shall see in Section~\ref{sec:extinction} that the radius, after rescaling, is a Bessel process up to its first visit to zero. This accounts for the inverse-gamma law of the extinction time in this case.
+
+\subsection*{Background}
+The variational scheme goes back to Almgren, Taylor and Wang~\cite{ATW} and to Luckhaus and Sturzenhecker~\cite{LSt}. Chambolle, Morini and Ponsiglione~\cite{CMP} developed a distributional comparison principle for crystalline mean curvature flow with natural mobility. For arbitrary norm mobilities and bounded, spatially Lipschitz forcing, Chambolle, Morini, Novaga and Ponsiglione~\cite{CMNP} proved convergence of the level set scheme. We use their convergence and comparison theorems. For crystalline anisotropies, Giga and Po\v z\'ar~\cite[Theorem~1.1]{GP20} developed a viscosity theory for compact initial interfaces with continuous driving force, uniformly Lipschitz in space. In~\eqref{eq:g} we allow measurable dependence on time.
+
+Chambolle and Novaga~\cite{CN08} studied the implicit scheme for discontinuous forcing, including Brownian paths, and discussed the possible dependence of the limiting motion on the subsequence. They also established short-time existence for regular planar anisotropic and crystalline evolutions with rough forcing~\cite{CN15}. For isotropic flow with $g=0$, Lions and Souganidis~\cite[Theorem~2]{LS} recall global pathwise well-posedness and stability for bounded uniformly continuous initial data. Uniqueness of the level function leaves open whether the zero level of a prescribed initial interface develops interior.
+
+The numerical experiments of Katsoulakis and Kho~\cite{KK} suggest that microscopic random perturbations can resolve fattening. Dirr, Luckhaus and Novaga~\cite{DLN} studied selection as the noise vanishes for two touching circles. Souganidis and Yip~\cite{SY} obtained nonfattening and selection results for special configurations of planar curves. Here we fix the amplitude and consider a uniformly porous initial boundary in any dimension, without imposing geometric conditions on the subsequent evolution.
+
+\subsection*{Proof strategy}
+In Section~\ref{sec:initial} we hold the Brownian increments after a short time $\tau$ fixed. We compare the evolutions produced by two opposite excursions on $[0,\tau]$. Porosity supplies a comparison ball on at least one side near each point. The two excursions separate the closed phases, and the same future increments preserve a positive gap. Each excursion has a probability bounded away from zero as $\tau\downarrow0$. Conditioning on future increments and using martingale convergence excludes an atom at zero for extrema on compact sets. A deterministic persistence estimate then rules out an open patch of zeros at any time.
+
+In Section~\ref{sec:geometry} we instead vary one Gaussian coordinate up to the observation time. We choose its direction to compensate for the loss in the comparison estimate caused by the spatial variation of $g$. Conditionally on the other coordinates, each phase is empty, the whole space or a superlevel set of a Lipschitz function at an independent Gaussian level. The coarea formula then gives the perimeter estimate. The intersection estimate controls the volume swept out by the front in a short time interval, which gives~\eqref{eq:dimension}.
+
+The deterministic inputs for nonfattening are comparison, convergence for fixed data and persistence. For sharpness on bounded domains and the polygonal example we also prove stability under local convergence of the initial data in Appendices~\ref{app:stab} and~\ref{app:mob}. For bounded Lipschitz domains and $g=0$, the finer separation estimate of Appendix~\ref{app:graph} controls the probability that an extremum is close to zero, uniformly over compact sets bounded away from the initial time (Corollary~\ref{cor:small}).
+
+\section{Continuous driving paths}\label{sec:path}
+
+We denote by $\cpath([0,T])$ the space of continuous real paths starting
+at zero, endowed with the uniform norm $\|\cdot\|_T$. On the half-line
+we use the topology of locally uniform convergence. We fix
+$0<c_0\le C_0$ such that
+\begin{equation}\label{eq:equiv}
+ c_0\rho\le\sigma\le C_0\rho .
+\end{equation}
+The distance to the empty set is $+\infty$. We use signed distances only
+for nonempty proper sets.
+
+\subsection{The level set scheme}\label{sec:scheme}
+We recall the implicit scheme of~\cite{CMNP}. Let $J_h$ be the
+whole-space resolvent of the $\phi$-total variation. For Lipschitz
+$F$, the function $u=J_hF$ is characterized by
+\begin{equation}\label{eq:res}
+u-h\Div z=F,\qquad z\in\partial\phi(\nabla u)\quad\text{almost everywhere}.
+\end{equation}
+The first identity holds in the sense of distributions, and the second
+condition means that $\rho(z)\le1$ and $z\cdot\nabla u=\phi(\nabla u)$
+almost everywhere. We use~\cite[Proposition~3.1]{CMNP}, which gives
+uniqueness of $u$ and comparison even for locally $L^p$ data with
+$p>\max\{N,2\}$. The resolvent is odd, preserves order and commutes
+with spatial translations and addition of constants. In particular,
+it preserves Lipschitz bounds in any norm.
+
+Given a uniformly continuous $f$ and $w\in\cpath([0,\infty))$, we set
+\[
+ t_j=jh,\qquad \Delta_j w=w(t_{j+1})-w(t_j),\qquad
+ g_j(x)=\int_{t_j}^{t_{j+1}}g(x,s)\dd s .
+\]
+The integral defining $g_j$ makes sense at every $x$. Indeed, by
+Fubini's theorem the time sections are measurable on a dense set of
+spatial points. By~\eqref{eq:g} the section at any other point is an
+almost everywhere limit of such sections. In particular, $|g_j|\le Gh$
+and $\Lip_\sigma g_j\le Mh$.
+
+For every $\lambda\in\R$ we use the \emph{closed update}
+\begin{equation}\label{eq:scheme}
+ P_0^\lambda=\{f\le\lambda\},\qquad
+ P_{j+1}^\lambda=\{J_h(s_{P_j^\lambda}+g_j)+\Delta_j w\le0\}.
+\end{equation}
+We keep empty and full phases stationary and set
+$P_h^\lambda(t)=P_{\lfloor t/h\rfloor}^\lambda$. Since a constant can
+be moved inside $J_h$, the updated set locally minimizes $P_\phi$ plus
+the volume term with density $(s_{P_j^\lambda}+g_j+\Delta_jw)/h$,
+as in~\cite{CMNP}.
+
+The \emph{strict update} replaces $\le0$ by $<0$ in~\eqref{eq:scheme}.
+Since $s_{P^c}=-s_P$ and $J_h$ is odd, the complement of the closed
+phase follows the strict update with data $(-w,-g)$. The comparison
+arguments also allow any measurable set $\widetilde P$ satisfying
+the pointwise inclusions
+\[
+ \{u<0\}\subset\widetilde P\subset\{u\le0\},
+ \qquad u=J_h(s_P+g_j)+\Delta_j w ,
+\]
+where $P$ is the phase at the preceding step. The complement satisfies
+the corresponding inclusions for $-u$.
+
+For the level function we use the closed update throughout. Since
+inclusion reverses signed distances, the sets in~\eqref{eq:scheme}
+are nested in $\lambda$. Thus, writing $U_h=S_h^{w,g}f$, we have
+\begin{equation}\label{eq:levels}
+ U_h(x,t)=\inf\{\lambda:x\in P_h^\lambda(t)\},\qquad
+ \{U_h<\lambda\}\subset P_h^\lambda\subset\{U_h\le\lambda\}.
+\end{equation}
+For fixed $h$ on a finite interval, linear interpolation of $w$ between
+grid points gives a bounded velocity and leaves the updates unchanged.
+The finiteness of the infimum follows as in~\cite[\S4.3]{CMNP}, or
+directly from the ball comparison below. The level functions preserve
+order in $f$ and commute with addition of constants to $f$. We write
+$S_h^w=S_h^{w,0}$. By comparison in the forcing, with $\iota(s)=s$,
+we obtain
+\begin{equation}\label{eq:drift}
+ S_h^{w-G\iota}f\le S_h^{w,g}f\le S_h^{w+G\iota}f.
+\end{equation}
+
+\begin{lemma}[Signed-distance comparison]\label{lem:gap}
+Let $P,Q$ have $\sigma$-distance at least $D>0$, or let $Q=P^c$ and $D=0$.
+If $P,Q$ are nonempty proper sets, then $s_P+s_Q\ge D$.
+Let $P',Q'$ be their updates from $t_j$ to $t_{j+1}$ with data
+$(w,g)$ and $(-v,-g)$, respectively. For the closed and strict updates,
+as well as for any of the intermediate choices above, we have
+\begin{equation}\label{eq:gap}
+ \gdist(P',Q')\ge\frac{[D+\Delta_j(w-v)]_+}{1+Mh}.
+\end{equation}
+If instead $Q$ uses data $(0,0)$, then
+\begin{equation}\label{eq:ballgap}
+ \gdist(P',Q')\ge [D+\Delta_jw-Gh]_+ .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We may assume both phases nonempty. For complementary phases we have
+$s_P+s_Q=0$. Otherwise, outside $P\cup Q$ the inequality follows from
+the triangle inequality. If $x\in P$ and $y\in Q$, every initial piece
+of the segment from $x$ to $y$ of $\sigma$-length less than
+$\gdist(x,P^c)$ lies in $P$. The remaining length is at least $D$.
+Taking the infimum in $y$, we obtain $\gdist(x,Q)\ge\gdist(x,P^c)+D$.
+The case $x\in Q$ follows by symmetry.
+
+By order, oddness and invariance under addition of constants, the functions
+\[
+ u=J_h(s_P+g_j)+\Delta_jw,\qquad v_*=J_h(s_Q-g_j)-\Delta_jv
+\]
+satisfy $u+v_*\ge D+\Delta_j(w-v)$. Signed distances are
+$1$-Lipschitz in $\sigma$, as we see by splitting a segment when
+its endpoints lie on opposite sides. Thus $\Lip_\sigma v_*\le1+Mh$.
+For $x\in P'$ and $y\in Q'$ we have $u(x)\le0$ and $v_*(y)\le0$,
+whence
+\[
+ D+\Delta_j(w-v)\le u(x)+v_*(x)\le v_*(x)-v_*(y)
+ \le(1+Mh)\sigma(x-y).
+\]
+This proves~\eqref{eq:gap}. To obtain~\eqref{eq:ballgap} we use
+$v_*=J_hs_Q$, which is $1$-Lipschitz, and $g_j\ge-Gh$.
+\end{proof}
+
+We set $\mu=1+Mh$ and $b=w-v$. Suppose that the initial gap is
+$D_0>0$, or that the phases are complementary and $D_0=0$.
+Iterating~\eqref{eq:gap}, we find that the gap $D_m$ at step $m$ satisfies
+\begin{equation}\label{eq:tel}
+\mu^m D_m\ge D_0+\sum_{j=0}^{m-1}\mu^j\Delta_jb
+\end{equation}
+provided the right-hand side stays positive at each step. This
+qualification is important, since a vanishing gap between arbitrary
+sets would not suffice to restart the comparison.
+
+\begin{lemma}[Dependence on the signal]\label{lem:path}
+Let $\omega_f$ be a continuous nondecreasing modulus of $f$ in the metric $\sigma$, with $\omega_f(0)=0$. Then
+\begin{equation}\label{eq:contract}
+ \sup_{\R^N\times[0,T]}|S_h^{w,g}f-S_h^{v,g}f|
+ \le\omega_f\big((2e^{MT}-1)\|w-v\|_T\big).
+\end{equation}
+The spatial modulus at time $t$ is bounded by $r\mapsto\omega_f(e^{Mt}r)$. If $b=w-v$ is strictly increasing on $[0,t_m]$, then
+\begin{equation}\label{eq:discreteorder}
+ S_h^{w,g}f(x,t_m)\ge S_h^{v,g}f(y,t_m)
+\quad\text{if}\quad\sigma(x-y)<\sum_{j=0}^{m-1}\mu^{-(m-j)}\Delta_j b .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The point is that~\eqref{eq:tel} only involves a weighted sum of the
+increments. Since $b(0)=0$, summation by parts gives
+\[
+ \left|\sum_{j=0}^{m-1}\mu^j\Delta_jb\right|
+ \le (2\mu^{m-1}-1)\|b\|_T\qquad(0<t_m\le T).
+\]
+We choose $r>(2e^{MT}-1)\|b\|_T$ and $\ell>\omega_f(r)$. The phases
+$\{f\le\lambda\}$ and $\{f>\lambda+\ell\}$ start at distance at least
+$r$. By~\eqref{eq:tel} their gap stays positive when we evolve them
+with data $(w,g)$ and $(-v,-g)$, respectively. Hence the closed phase
+at $\lambda$ for $w$ lies in the closed phase at $\lambda+\ell$ for $v$.
+Taking the infimum over the levels and interchanging $w$ and $v$, we
+bound the difference in~\eqref{eq:contract} by $\ell$. We conclude by
+letting $\ell$ and then $r$ decrease to their respective lower bounds.
+
+For the spatial estimate, we use the same pair of initial phases with
+$v=w$. At $t_m\le t<t_{m+1}$ their distance is at least
+$\mu^{-m}r\ge e^{-Mt}r$. We may thus take $r>e^{Mt}\sigma(x-y)$ and
+argue as above at $x,y$.
+
+Finally, if the conclusion of~\eqref{eq:discreteorder} fails, we choose
+a level strictly between the two values. Its closed phase for $w$
+contains $x$ and the complement of its closed phase for $v$ contains
+$y$. These phases start as exact complements. Since $b$ is strictly
+increasing, the right-hand side of~\eqref{eq:tel} is positive from the
+first step, and the resulting lower bound for their distance contradicts
+the assumption on $\sigma(x-y)$.
+\end{proof}
+
+\subsection{The pathwise limit}\label{sec:limit}
+For a smooth signal $w$ with bounded derivative, we can apply~\cite[Theorem~5.7(i)]{CMNP} to the deterministic forcing $g+\dot w$.
+Indeed, its integral on each time cell is $g_j+\Delta_jw$. On a finite
+interval we may extend both $g$ and $\dot w$ by zero beyond its endpoint.
+We thus obtain local uniform convergence of the scheme to the
+deterministic level set flow, also for unbounded uniformly continuous
+initial data. If the mobility is $\phi$-regular, i.e., $\psi-\eps\phi$
+is convex for some $\eps>0$, this limit is the distributional level set
+solution of~\cite[Definition~2.5]{CMNP} by~\cite[Theorem~5.9(ii)]{CMNP}.
+
+We now approximate a continuous $w$ uniformly on each finite interval
+by smooth signals. Since the bound in~\eqref{eq:contract} is
+independent of $h$, we can compare two meshes by using the same smooth
+approximation on both. We obtain the unique locally uniform limit
+\[
+ S^{w,g}f=\lim_{h\downarrow0}S_h^{w,g}f .
+\]
+The limit is continuous, causal and satisfies~\eqref{eq:contract}
+and~\eqref{eq:drift} with $S_h$ replaced by $S$. We write $S^w=S^{w,0}$.
+By~\eqref{eq:contract} the same limit holds for arbitrary $h_n\downarrow0$
+and $w_n\to w$ locally uniformly. In particular, $U=S^{\beta B,g}f$ is
+a measurable random continuous function.
+
+For strictly increasing, absolutely continuous $b=w-v$ on $[0,t]$, we
+take $h=t/m$ in~\eqref{eq:discreteorder}. The piecewise constant
+weights converge uniformly to $e^{-M(t-s)}$, so we obtain
+\begin{equation}\label{eq:weak}
+ \sigma(x-y)<\int_0^t e^{-M(t-s)}\dot b(s)\dd s
+ \quad\Longrightarrow\quad
+ S^{w,g}f(x,t)\ge S^{v,g}f(y,t).
+\end{equation}
+When $g=0$ we take $M=0$. The sum in~\eqref{eq:discreteorder}
+telescopes to $b(t_m)$, so the limiting condition is simply
+$\sigma(x-y)<b(t)$ for any continuous strictly increasing $b$.
+
+\begin{remark*}[Independence of the defining function]
+Two coercive uniformly continuous functions $f_1,f_2$ with the same
+strict signs give the same negative and nonpositive phases. In
+particular, for bounded initial sets we may use any such defining
+function in place of the signed distance. Indeed, for every $\ell>0$
+we can find $\delta>0$ such that
+\[
+ \{f_1\le-\ell\}\subset\{f_2\le-\delta\},\qquad
+ \{f_1\le\delta\}\subset\{f_2\le\ell\}.
+\]
+The first inclusion follows by compactness of the lower sublevel.
+For the second, we minimize $f_1$ on $\{f_2\ge\ell\}$ if nonempty.
+Both inclusions persist at every step. Writing $V_i=S^{w,g}f_i$ and
+passing to the limit in~\eqref{eq:levels}, we obtain
+$\{V_1<-\ell\}\subset\{V_2\le-\delta\}$ and
+$\{V_1<\delta\}\subset\{V_2\le\ell\}$. We conclude by letting
+$\ell\downarrow0$ and interchanging $f_1,f_2$.
+\end{remark*}
+
+\subsection{Persistence of a range of values}
+The following estimate for unforced balls will also be used in the
+proof of Proposition~\ref{prop:sep}.
+
+\begin{lemma}[Resolvent estimate and persistence of balls]\label{lem:ball}
+If $F$ is Lipschitz and $F\le m$ on $W_R(x)$, then $J_hF\le m+Nh/R$
+there. If $F\ge m$ there, then $J_hF\ge m-Nh/R$.
+
+The discrete evolution of $W_{R/2}(x)$ with $w=g=0$ contains
+$W_{R/4}(x)$ after $k$ steps whenever $kh\le c_0R^2/(64N)$.
+\end{lemma}
+\begin{proof}
+We write $r=\rho(y-x)$, $L=\Lip_\rho F$ and set
+\[
+ v=m+L(r-R)_++Nh/R,\qquad Z=(y-x)/\max\{r,R\}.
+\]
+By duality, $Z\in\partial\phi(\nabla v)$ almost everywhere. Its
+divergence is $N/R$ inside the ball and $(N-1)/r$ outside, with no
+boundary part. Since $F(y)\le m+L(r-R)_+$ in the first case, the
+locally bounded datum $v-h\Div Z$ dominates $F$. Comparison gives
+the upper bound, and the lower bound follows by oddness.
+
+We now take $b=16Nh/(c_0R)$ and $R_k=R/2-kb\ge R/4$ in the stated
+time range. If the phase at step $k-1$ contains $W_{R_{k-1}}(x)$,
+its signed distance on $W_{R_k}(x)$ is at most $-c_0b$.
+By the first part of the lemma the resolvent there is bounded above
+by $-c_0b+4Nh/R<0$. Hence the next phase contains $W_{R_k}(x)$,
+and the conclusion follows by induction.
+\end{proof}
+
+\begin{prop}[Local persistence]\label{prop:range}
+Let $V=S^{w,g}f$. If $\lambda_1\le V(\cdot,s)\le\lambda_2$ on $W_R(x)$,
+then
+\begin{equation}\label{eq:range}
+\lambda_1\le V\le\lambda_2\quad\text{on } W_{R/4}(x)\times[s,s+a]
+\end{equation}
+whenever
+\begin{equation}\label{eq:duration}
+ 0<a\le\frac{c_0R^2}{64N},\qquad
+ Ga+\sup_{s\le v\le s+a}|w(v)-w(s)|\le c_0R/4 .
+\end{equation}
+The same implication holds for $S_h^{w,g}f$ when $s$ is a grid time.
+\end{prop}
+\begin{proof}
+We first prove the discrete assertion. For $\ell>0$, the phases
+$P^{\lambda_2+\ell}_h(s)$ and $(P^{\lambda_1-\ell}_h(s))^c$ both contain
+$W_R(x)$. We compare the complement of each of these phases with the
+unforced evolution of $W_{R/2}(x)$ starting at time $s$. In both cases
+the initial gap is at least $c_0R/2$. Iterating~\eqref{eq:ballgap} with
+either sign of $w$ costs at most the oscillation from $s$ plus $Ga$,
+since the increments telescope. By~\eqref{eq:duration} every intervening
+gap stays at least $c_0R/4$. The persistence of balls in Lemma~\ref{lem:ball}
+thus gives $\lambda_1-\ell\le S_h^{w,g}f\le\lambda_2+\ell$ on the
+cylinder. We conclude by letting $\ell\downarrow0$.
+
+For the continuous assertion we take $h=s/n$ if $s>0$ and any vanishing
+mesh if $s=0$. For fixed $\ell>0$ local uniform convergence gives the
+same two initial inclusions for all sufficiently fine meshes. Since the
+duration is independent of $\ell$, we may pass to the limit in the
+mesh and then let $\ell\downarrow0$.
+\end{proof}
+
+\subsection{Estimates for \texorpdfstring{$g=0$}{g = 0}}
+In the rest of this section we take $g=0$. We shall use the following
+estimates for sharpness and for the polygonal example. The proof of
+nonfattening for porous boundaries is independent of these estimates.
+
+For $0\le s\le t$ let $s_h=h\lfloor s/h\rfloor$ and $t_h=h\lfloor t/h\rfloor$.
+Assume $\Lip_\sigma f\le K$. Applying Proposition~\ref{prop:range} to the
+extrema on $W_R(x)$ at time $s_h$, with $R$ chosen to satisfy~\eqref{eq:duration} up to $t_h$, we obtain
+\begin{equation}\label{eq:timemod}
+ |\schem f(x,t)-\schem f(x,s)|
+ \le CK\left(\sqrt{t_h-s_h}+\sup_{s_h\le u\le t_h}|w(u)-w(s_h)|\right).
+\end{equation}
+Indeed, if $t_h>s_h$, it suffices to take for $R$ the larger of
+$8\sqrt{N(t_h-s_h)/c_0}$ and $(4/c_0)\sup_{s_h\le u\le t_h}|w(u)-w(s_h)|$
+and to use the spatial Lipschitz bound of Lemma~\ref{lem:path}.
+The case $t_h=s_h$ is immediate. In the limit we obtain the same
+estimate for $S^wf$ with
+$s,t$ in place of $s_h,t_h$. In particular, by comparing with the zero
+signal in~\eqref{eq:contract}, we have
+\begin{equation}\label{eq:disp}
+ |\schem f(x,t)-f(x)|\le K(C\sqrt t+\|w\|_t).
+\end{equation}
+The constants depend only on $N$ and the equivalence in~\eqref{eq:equiv}.
+Both~\eqref{eq:duration} with a strict margin and~\eqref{eq:timemod} are
+uniform along uniformly convergent approximations of $w$ on a compact
+interval.
+
+Stability under local uniform convergence of the initial data requires
+a further argument, which we give in Appendix~\ref{app:stab}.
+\begin{prop}[Stability with respect to the initial data]\label{prop:stab}
+Suppose $g=0$, $\Lip_\sigma f_n\le K$, $f_n\to f$ locally uniformly on $\R^N$ and $w_n\to w$ uniformly on $[0,T]$. Then, for any $h_n\downarrow0$,
+\begin{equation}\label{eq:stability}
+ S_{h_n}^{w_n}f_n\longrightarrow S^wf,\qquad
+ S^{w_n}f_n\longrightarrow S^wf
+\end{equation}
+locally uniformly on $\R^N\times[0,T]$.
+\end{prop}
+
+For $\psi=\phi$ the first part of Appendix~\ref{app:stab} suffices.
+For arbitrary mobilities we need the following comparison, uniform
+in the mesh, proved in Appendix~\ref{app:mob}. We write
+$S_{h,\psi}^{w,0}$ to specify the mobility. If $\sigma_1,\sigma_2$
+satisfy~\eqref{eq:ratio} with $0<\theta\le1$ and $w$ has modulus
+$\omega$ on $[0,T]$, then
+\begin{equation}\label{eq:roughmob}
+ \sup_{\R^N\times[0,T]}|S_{h,\psi_1}^{w,0}f-S_{h,\psi_2}^{w,0}f|
+ \le C\Lip_\rho f\left(\sqrt{\theta T}+\omega(\theta T)\right).
+\end{equation}
+The constant depends only on $N$ and $A$ in~\eqref{eq:ratio}.
+The estimate is uniform on compact families of continuous signals.
+
+\section{Two initial excursions and nonfattening}\label{sec:initial}
+
+Let $f=s_{E_0}$ with $E_0$ as in Theorem~\ref{th:main}. We fix $T>0$
+and use the bounds $G,M$ on $[0,T]$. We compare two signals with
+identical increments after a short time $\tau$. Condition~\eqref{eq:por}
+provides a ball on at least one side of the initial interface, but the
+side may vary from point to point. We use one
+excursion to separate the first phase from exterior balls and the
+other to separate the complement of the second phase from interior
+balls.
+
+\subsection{Separation by comparison with unforced balls}\label{sec:sep}
+\begin{prop}[Separation by two initial excursions]\label{prop:sep}
+There is a constant $K>0$, depending only on $N,c_0,C_0$ and the
+constant $c$ in~\eqref{eq:por}, such that the following holds for all
+sufficiently small $\tau=r^2\in(0,T)$. Let $w^+,w^-\in\cpath([0,T])$
+satisfy
+\begin{equation}\label{eq:excursions}
+ \sup_{0\le s\le\tau}|w^\pm(s)\mp Ks/r|\le r,\qquad
+ w^+(s)-w^+(\tau)=w^-(s)-w^-(\tau)\quad(\tau\le s\le T).
+\end{equation}
+Write $V^\pm=S^{w^\pm,g}f$. For every $t\in[\tau,T]$,
+\begin{equation}\label{eq:propagate}
+ \gdist\big(\{V^+(\cdot,t)\le0\},\{V^-(\cdot,t)\ge0\}\big)
+ \ge r e^{-M(t-\tau)} .
+\end{equation}
+\end{prop}
+\begin{proof}
+We set $b=4\sqrt{N/c_0}$ and take $h=\tau/m$. The unforced discrete
+evolution of $W_{br}(z)$ contains $z$ at every step up to $\tau$.
+Indeed, for $R=2br$ we have $c_0R^2/(64N)=\tau$, so we can apply
+Lemma~\ref{lem:ball}.
+
+With $c,d_0$ as in~\eqref{eq:por}, we first choose $L\ge1$ such that
+$cL\ge C_0b+4$ and then $K>L+2$. We take $r$ small enough that
+$Lr<d_0$ and $Gr\le1$. In~\eqref{eq:scheme} we denote by $P_j$ the
+closed phase at level $r$ for $(w^+,g)$ and by $Q_j$ the complement
+of the closed phase at level $-r$ for $(w^-,g)$. Thus $Q_j$ follows
+the strict update with data $(-w^-,-g)$.
+
+Given $x\in\R^N$, by~\eqref{eq:por} we can find $z$ with
+$\sigma(z-x)\le Lr$ and $|f(z)|\ge cLr$. If $f(z)>0$, then
+\[
+ \gdist(P_0,W_{br}(z))\ge (cL-C_0b-1)r\ge3r
+\]
+since $P_0=\{f\le r\}$ and $f$ is $1$-Lipschitz in $\sigma$. If
+$f(z)<0$, the same bound holds for $Q_0=\{f>-r\}$. In either case
+we compare the corresponding phase with the unforced evolution of the
+ball, taking $\xi=w^+$ in the first case and $\xi=-w^-$ in the
+second. Iterating~\eqref{eq:ballgap} and using~\eqref{eq:excursions},
+we obtain at every $j\le m$ a gap of at least
+\[
+ 3r+\xi(t_j)-Gt_j\ge 2r+Kt_j/r-Gt_j\ge r+Kt_j/r.
+\]
+This bound stays positive throughout, which justifies the iteration.
+At time $\tau$ the gap exceeds $(L+1)r$ and the evolved ball still
+contains $z$. Since $\sigma(z-x)\le Lr$, the closed $\sigma$-ball of
+radius $r$ about $x$ misses at least one of $P_m,Q_m$. Applying this
+to each $x\in P_m$ gives $\gdist(P_m,Q_m)\ge r$.
+
+For $j=\lfloor t/h\rfloor\ge m$ the increments of $w^+$ and $w^-$
+agree after $\tau$, and~\eqref{eq:gap} gives
+\[
+ \gdist(P_j,Q_j)\ge r(1+Mh)^{-(j-m)}\ge r e^{-M(t-\tau)}.
+\]
+To pass to the limit, we fix $t$ and a point of each of the two sets
+in~\eqref{eq:propagate}, assuming both sets are nonempty. By local
+uniform convergence and~\eqref{eq:levels}, these points belong to
+$P_j$ and $Q_j$, respectively, for all large $m$. Since the levels $r$ and $-r$ stay fixed as the
+mesh tends to zero, these inclusions hold even at zeros of the limiting
+functions. This proves~\eqref{eq:propagate}.
+\end{proof}
+
+\subsection{Conditioning on future increments}
+By conditioning on the increments after $\tau$, we can apply the
+preceding comparison while varying only the initial part of the path.
+
+\begin{prop}[Extrema on compact sets]\label{prop:atom}
+Let $U=S^{\beta B,g}f$. For every nonempty deterministic compact set $D\subset\R^N\times(0,\infty)$,
+\begin{equation}\label{eq:atom}
+\PP\left(\min_D U=0\right)=\PP\left(\max_D U=0\right)=0 .
+\end{equation}
+\end{prop}
+\begin{proof}
+We take $T$ such that $D\subset\R^N\times(0,T]$ and work on the
+canonical Brownian path space on $[0,T]$. Let $\mathcal N$ be either
+of the two events in~\eqref{eq:atom}, which are measurable
+by~\eqref{eq:contract}. We choose $\tau=r^2$ as in
+Proposition~\ref{prop:sep}, smaller than every time in $D$, and
+denote by $\mathcal F_\tau^+$ the sigma-field generated by the
+increments $B_s-B_\tau$, $\tau\le s\le T$.
+
+The initial path up to $\tau$ is independent of $\mathcal F_\tau^+$.
+By Brownian scaling and symmetry, each of the two bounds
+in~\eqref{eq:excursions} on the initial signal $\beta B$ has
+conditional probability
+\[
+ p=\PP\left(\sup_{0\le u\le1}|\beta B_u-Ku|\le1\right)>0 ,
+\]
+where the positivity follows from the full support of Brownian motion.
+The same $K$ works at every sufficiently small scale, so $p$ is
+independent of $\tau$.
+
+We fix the future increments and concatenate them with each initial
+path at its own endpoint. We claim that the resulting section of
+$\mathcal N$ cannot meet both sets of initial paths. Indeed, if the
+two minima were zero, at a minimizer of $V^+$ on $D$ we would have
+$V^+=0\le V^-$. If the two maxima were zero, at a maximizer of $V^-$
+we would have $V^+\le0=V^-$. In both cases the two sets
+in~\eqref{eq:propagate} would have a common point at some time in
+$[\tau,T]$, a contradiction. Thus at least one entire set of initial
+paths is excluded and
+\[
+\EE[\mathbf 1_{\mathcal N}\mid\mathcal F_\tau^+]\le1-p
+ \qquad\text{almost surely}.
+\]
+Along a deterministic sequence $\tau_n\downarrow0$ these sigma-fields
+increase and generate the full path sigma-field, since
+$B_s=\lim_n(B_s-B_{\tau_n})$ for each rational $s\in(0,T]$.
+By martingale convergence we obtain $\mathbf 1_{\mathcal N}\le1-p$
+almost surely, whence $\PP(\mathcal N)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We apply Proposition~\ref{prop:atom} to all closed space-time boxes
+with rational endpoints at positive times. On a single event of
+probability one, every neighborhood of a zero at positive time
+contains points of both strict signs. Otherwise a box containing that
+zero in its interior would give a zero minimum or maximum. At time
+zero the same conclusion follows from $E_0=\cl{\Int E_0}$ and the
+definition of $s_{E_0}$. This proves~\eqref{eq:closure}.
+
+We fix a path in this event. If $U(\cdot,s)$ vanishes on a ball
+$W_R(x)$ at some $s>0$, by continuity of the signal we can choose
+$a>0$ satisfying~\eqref{eq:duration}. By Proposition~\ref{prop:range},
+$U$ then vanishes throughout $W_{R/4}(x)\times[s,s+a]$, contradicting~\eqref{eq:closure}. We have thus proved~\eqref{eq:nf} simultaneously
+for all positive times.
+
+To prove the assertion about spatial closures, we fix an integer $T>0$
+and a ball $W_R(y)$ with rational center and positive rational radius.
+We consider the times $s\in(0,T]$ such that
+\[
+ U(\cdot,s)\ge0\ \text{on } W_R(y),\qquad
+ \Gamma_s\cap\Int W_{R/4}(y)\ne\varnothing.
+\]
+By uniform continuity of the signal and the bound on $g$ on $[0,T+1]$,
+we can take the same $a\in(0,1]$ in~\eqref{eq:duration} for all these
+times. By~\eqref{eq:range}, $U$ stays nonnegative on $W_{R/4}(y)$
+through $s+a$. A second such time in $(s,s+a)$ would give a zero with
+a space-time neighborhood free of negative points. Thus there are at
+most $1+T/a$ such times.
+
+Every failure of the first identity in~\eqref{eq:slice} is detected by
+one of these balls, by taking the center sufficiently close to the zero
+in question. We repeat the argument with the signs interchanged and
+take the union over the countable family of balls and integers $T$.
+For each fixed deterministic $t>0$, we can instead apply
+Proposition~\ref{prop:atom} directly to the products of rational
+spatial boxes with $\{t\}$. This gives both identities almost surely
+at that time.
+
+Finally, on the same event on which we proved~\eqref{eq:closure}, let
+$h_n\downarrow0$ and $w_n\to\beta B$ locally uniformly. We set
+$U_n=S_{h_n}^{w_n,g}f$ and denote by $\widetilde P_n$ the discrete
+phase at level zero. At each step with update function $u$ we allow
+any measurable choice between $\{u<0\}$ and $\{u\le0\}$, with both
+inclusions understood pointwise.
+
+For each $\ell>0$ we compare $\widetilde P_n$ with the complement of
+the closed phase at $\ell$, and $\widetilde P_n^c$ with the closed
+phase at $-\ell$. Both initial gaps are at least $\ell$, since $f$ is
+$1$-Lipschitz in $\sigma$. In each comparison the underlying signals coincide, so the increment of their difference vanishes. Hence Lemma~\ref{lem:gap}
+keeps both gaps positive. Hence
+\[
+ \{U_n<-\ell\}\subset P_{h_n}^{-\ell}\subset\widetilde P_n
+ \subset P_{h_n}^{\ell}\subset\{U_n\le\ell\},
+\]
+where the comparison phases use $(w_n,g)$. Letting $\ell\downarrow0$
+we obtain $\{U_n<0\}\subset\widetilde P_n\subset\{U_n\le0\}$.
+By local uniform convergence the Kuratowski lower limit contains
+$\{U<0\}$ and the upper limit is contained in $\{U\le0\}$. For any
+sequence of sets the two limits are unchanged by taking the closure
+of each set. In particular, the lower limit is closed, so~\eqref{eq:closure} identifies both limits. We conclude by applying the
+same argument to $\widetilde P_n^c$.
+\end{proof}
+
+\begin{cor}[Convergence of spatial fronts]\label{cor:front}
+On the event of Theorem~\ref{th:main}, let $t>0$ satisfy~\eqref{eq:slice}.
+For every $t_n\to t$, $h_n\downarrow0$ and $w_n\to\beta B$ locally
+uniformly, the spatial boundaries $\partial\widetilde P_n(t_n)$ of the
+discrete phases at level zero converge to $\Gamma_t$ in the Kuratowski
+sense. The same holds for $\Gamma_{t_n}$.
+\end{cor}
+\begin{proof}
+Every ball about a point of $\Gamma_t$ contains points of both strict
+signs at time $t$. By continuity and local uniform convergence, these
+signs persist on smaller neighborhoods of the two points at $t_n$ for
+both $U$ and $U_n=S_{h_n}^{w_n,g}f$. The segment joining the points
+therefore meets the discrete boundary and $\Gamma_{t_n}$. Conversely,
+at a point of strict sign at time $t$ a whole neighborhood retains that
+sign for large $n$, excluding both kinds of approximating fronts.
+\end{proof}
+
+\section{Geometry at a deterministic time}\label{sec:geometry}
+
+\subsection{A Gaussian coordinate adapted to the comparison estimate}
+We fix a deterministic time $t>0$ and allow any uniformly continuous
+initial function $f$. Our aim is to represent each phase at time $t$
+as a superlevel set of a random Lipschitz function at an independent
+Gaussian level, allowing also the two constant infinite thresholds. To choose the Gaussian variable, we recall that in~\eqref{eq:weak} an increment at time $s$ enters with weight
+$m_t(s)=e^{-M(t-s)}$. We set
+\[
+ c_t=\left(\int_0^t m_t(s)^2\dd s\right)^{1/2},\qquad
+ H_t(s)=\frac{1}{c_t}\int_0^s m_t(v)\dd v ,
+ \qquad k_t=\beta c_t .
+\]
+By the Cauchy--Schwarz inequality, $H_t$ maximizes
+$\int_0^t m_t(s)H'(s)\dd s$ among absolutely continuous functions $H$
+with $H(0)=0$ and $\|H'\|_{L^2(0,t)}=1$. Accordingly we write
+\begin{equation}\label{eq:bridge}
+ A=\frac{1}{c_t}\int_0^t m_t(s)\dd B_s,\qquad
+ B_s=Z_s+A H_t(s)\quad(0\le s\le t).
+\end{equation}
+Since $\EE A^2=1$ and $\EE[B_s A]=H_t(s)$, the standard normal variable
+$A$ is uncorrelated with every $Z_s$. By joint Gaussianity it is
+independent of the continuous process $Z$. When $M=0$ we have
+$A=B_t/\sqrt t$ and $Z$ is the usual Brownian bridge on $[0,t]$.
+
+Keeping $Z\in\cpath([0,t])$ fixed, we write
+\[
+ w_a(s)=\beta(Z_s+aH_t(s)),\qquad V_a(x)=S^{w_a,g}f(x,t).
+\]
+The map $(Z,a,x)\mapsto V_a(x)$ is continuous by~\eqref{eq:contract}
+and spatial continuity. For $a>b$ the difference $w_a-w_b$ is strictly
+increasing and its discounted increment is
+$\beta(a-b)\int_0^t m_t(s)H_t'(s)\dd s=k_t(a-b)$.
+Hence~\eqref{eq:weak} gives
+\begin{equation}\label{eq:ordered}
+ \sigma(x-y)<k_t(a-b)\quad\Longrightarrow\quad V_a(x)\ge V_b(y).
+\end{equation}
+
+\begin{lemma}[Thresholds for the two phases]\label{lem:q}
+Define
+\[
+ q_-(x)=\sup\{a:V_a(x)<0\},\qquad q_+(x)=\sup\{a:V_a(x)\le0\},
+ \qquad \sup\varnothing=-\infty .
+\]
+The thresholds are jointly measurable in $(Z,x)$. Each is either
+identically $+\infty$, identically $-\infty$, or finite everywhere with
+\begin{equation}\label{eq:qlip}
+ |q_\pm(x)-q_\pm(y)|\le \sigma(x-y)/k_t .
+\end{equation}
+For every $a\in\R$,
+\begin{equation}\label{eq:q}
+ \{V_a<0\}=\{q_->a\},\qquad \{V_a\le0\}=\{q_+\ge a\}.
+\end{equation}
+Under the hypotheses of Theorem~\ref{th:main}, almost surely in $Z$
+the two thresholds agree everywhere. Writing $q$ for their common value,
+we then have $\{V_a=0\}=\{q=a\}$ simultaneously for all $a$.
+
+If $E_0$ is bounded and closed with nonempty interior and $f=s_{E_0}$,
+then for every $Z$ both thresholds are finite and tend to $-\infty$
+at spatial infinity. This last assertion holds independently of~\eqref{eq:por}.
+\end{lemma}
+
+\begin{proof}
+Taking $y=x$ in~\eqref{eq:ordered}, we see that $a\mapsto V_a(x)$
+is nondecreasing. Thus in both suprema we may restrict ourselves to
+rational values of $a$, which proves measurability. Continuity in $a$
+gives~\eqref{eq:q}. If $V_a(x)<0$,
+then $V_b(y)<0$ whenever $b<a-\sigma(x-y)/k_t$. The implication
+also holds with weak signs. Thus
+$q_\pm(y)\ge q_\pm(x)-\sigma(x-y)/k_t$. Interchanging $x,y$ proves
+the alternatives and~\eqref{eq:qlip}.
+
+Under the hypotheses of Theorem~\ref{th:main}, we apply
+Proposition~\ref{prop:atom} to the singleton $\{(x,t)\}$ and obtain
+$\PP(V_A(x)=0)=0$ for every $x\in\Q^N$. By~\eqref{eq:q} and independence,
+for almost every $Z$ the interval $[q_-(x),q_+(x)]\cap\R$ has Gaussian
+measure zero. Thus $q_-(x)=q_+(x)$ in the extended real line.
+Taking the intersection over rational points and using~\eqref{eq:qlip}
+in the finite case, we obtain equality everywhere.
+
+We turn to the last assertion. For $E_0$ as in Theorem~\ref{th:ext}
+we choose $R_0$ such that $E_0\subset\{\sigma\le R_0\}$.
+For $\psi(\xi)=1$ the affine function $\xi\cdot x-R_0$ is the signed
+$\sigma$-distance to a half-space containing $E_0$. Its resolvent is
+itself. By~\eqref{eq:drift}, comparison and duality we obtain, for any
+signal $w$ and $0\le u\le t$,
+\begin{equation}\label{eq:outside}
+ S^{w,g}f(x,u)\ge
+ \sup_{\psi(\xi)=1}(\xi\cdot x-R_0+w(u)-Gu)
+ =\sigma(x)-R_0+w(u)-Gu .
+\end{equation}
+Taking $w=w_a$ and $u=t$, we deduce that
+\[
+ q_-(x)\le q_+(x)\le
+ \frac{R_0+Gt-\beta Z_t-\sigma(x)}{\beta H_t(t)} .
+\]
+
+It remains to show that $q_->-\infty$ at one point. Since $E_0$ has
+nonempty interior, we can choose $d,\eps>0$ and $x_0$ such that
+$W_d(x_0)\subset\{f\le-2\eps\}$. We approximate $\beta Z$ by a piecewise
+affine path $v$ with $v(0)=0$ and
+$\|v-\beta Z\|_t\le\eps/(2e^{Mt}-1)$. Since $\min H_t'>0$, we may
+choose $a$ so negative that $\widetilde w_a=v+\beta aH_t$
+has derivative at most $-G-N/d$ almost everywhere.
+
+We now apply the scheme with this signal and $h=t/m$. If the old
+phase at level $-2\eps$ contains $W_d(x_0)$, its signed distance
+there is nonpositive. Including the integrated forcing in the datum,
+Lemma~\ref{lem:ball} bounds the resolvent there by $h(G+N/d)$.
+Since $\Delta_j\widetilde w_a\le-h(G+N/d)$, the closed update retains
+the ball at every step up to $t$. Passing to the limit, we obtain
+$S^{\widetilde w_a,g}f(x_0,t)\le-2\eps$. By $\Lip_\sigma f\le1$,~\eqref{eq:contract} and our choice of $v$, we conclude that $V_a(x_0)\le-\eps$.
+Hence $q_-(x_0)>-\infty$, proving finiteness everywhere.
+\end{proof}
+
+\subsection{Perimeter and occupation probabilities}
+
+The coarea formula controls the reduced boundary of a superlevel set.
+To estimate the whole boundary we first compare the two boundaries
+at almost every level, keeping $Z$ fixed.
+
+\begin{proof}[Proof of Theorem~\ref{th:geometry}]
+For either choice of $F$, let $q$ be the corresponding threshold. We set
+$F_a=\{q>a\}$ if $F=E_t^-$ and $F_a=\{q\ge a\}$ if $F=E_t^+$.
+By~\eqref{eq:q} we have $F=F_A$. Since $A$ is independent of $Z$,
+in either case $p(x)=\PP(x\in F)=\EE\Phi(q(x))$. Here and below
+we extend $\Phi$ and $\sphi$ to the extended real line by continuity.
+
+Suppose first that $q$ is finite. For almost every $a$ the strict and
+weak superlevels agree up to a Lebesgue null set, $F_a$ has locally
+finite perimeter and
+\[
+ \partial^*F_a\subset\partial F_a\subset\{q=a\}.
+\]
+On each bounded open ball $D$, the coarea formulas for Lipschitz and
+$BV$ functions and De Giorgi's structure theorem~\cite[Theorems~2.93, 3.40 and~3.59]{AFP} give
+\[
+ \int_\R\HH^{N-1}(D\cap\{q=a\})\dd a
+ =\int_D|\nabla q|\dd x
+ =\int_\R\HH^{N-1}(D\cap\partial^*F_a)\dd a .
+\]
+By the inclusions above and a countable exhaustion by balls,
+$\HH^{N-1}(\{q=a\}\setminus\partial^*F_a)=0$ for almost every $a$.
+Since the reduced boundary is countably $(N-1)$-rectifiable and the
+conditional law of $A$ given $Z$ is absolutely continuous, we obtain
+the assertions concerning $\partial F$.
+
+We next apply the weighted coarea formula~\cite[(2.74)]{AFP} on a
+bounded open set $O$, with weight $\sphi(q)\psi(\nabla q/|\nabla q|)$
+where $\nabla q$ exists and is nonzero, and zero elsewhere.
+Indeed, by the same formula, for almost every $a$ the excluded points
+form an $\HH^{N-1}$-null subset of $\{q=a\}$. At the remaining points
+the blow-up of the superlevel is a half-space with exterior normal
+$-\nabla q/|\nabla q|$. Since $\psi$ is even and~\eqref{eq:qlip} gives
+$\psi(\nabla q)\le1/k_t$ almost everywhere by duality, we find
+\begin{align}
+ \EE[P_\psi(F;O)\mid Z]
+ &=\int_\R \sphi(a)P_\psi(\{q>a\};O)\dd a\notag\\
+ &=\int_O \sphi(q(x))\psi(\nabla q(x))\dd x
+ \le k_t^{-1}\int_O I(\Phi(q(x)))\dd x .\label{eq:coarea}
+\end{align}
+If $q$ is identically $+\infty$ or $-\infty$, the boundary is empty
+and both sides of the estimate vanish. Since $I''=-1/I$ on $(0,1)$,
+we may take expectations in~\eqref{eq:coarea} and apply Jensen's
+inequality to obtain~\eqref{eq:per}. For unbounded $O$ we apply the
+estimate to its intersections with increasing balls and conclude by
+monotone convergence.
+
+We briefly justify the measurability assertions used in conditioning.
+On open sets we can write the perimeter as a supremum over a countable
+dense family of test fields. On closed balls we use outer approximation
+when the perimeter is locally finite. The Hausdorff
+measure of a level in a closed ball can be tested using finite open
+covers from a countable base closed under finite unions, with diameters
+tending to zero. Containment in a fixed cover is measurable by taking
+the minimum of $|q-a|$ on the compact remainder. A closed ball meets
+$\partial F_a$ exactly when every concentric open enlargement meets
+both $F_a$ and its complement. These conditions can be tested by extrema of $q$ on
+a countable exhaustion by smaller closed balls.
+
+To prove~\eqref{eq:tube}, we observe that $\gdist(x,\partial F)\le r$
+implies $|A-q(x)|\le r/k_t$ by~\eqref{eq:qlip} and the boundary
+inclusion. Conditioning on $Z$, we obtain the claim since among
+intervals of a given length the centered one has largest Gaussian measure.
+
+Finally, we set $d=\sigma(x-y)/k_t$ and extend
+$\Theta_d(u)=\Phi(\Phi^{-1}(u)+d)$ continuously to $[0,1]$.
+Its derivative on $(0,1)$ is $\exp(-d\Phi^{-1}(u)-d^2/2)$,
+so it is concave. By~\eqref{eq:qlip} and Jensen's inequality,
+\[
+ p(x)\le\EE\Theta_d(\Phi(q(y)))\le \Theta_d(p(y)).
+\]
+The first inequality also holds for the two constant infinite thresholds.
+Interchanging $x$ and $y$, we see that if $p$ takes the value zero or one
+anywhere, it is constant. Otherwise we apply $\Phi^{-1}$ to the two
+inequalities to obtain~\eqref{eq:profile}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:front}]
+Under the hypotheses of Theorem~\ref{th:main}, the fixed-time
+identities~\eqref{eq:slice} give $\Gamma_t=\partial E_t^-=\partial E_t^+$
+almost surely. Lemma~\ref{lem:q} also identifies $\Gamma_t$ with
+$\{q=A\}$ for the common threshold. Thus Theorem~\ref{th:geometry}
+applies to the entire front. In particular, $|\Gamma_t|=0$
+almost surely and the two phases have the same perimeter.
+
+If $E_0$ is bounded, $q$ is finite and hence the occupation probability
+$p(x)=\EE\Phi(q(x))$ belongs to $(0,1)$ at every $x$.
+By~\eqref{eq:outside} and the monotonicity of $I$ on $[0,1/2]$,
+for $\sigma(x)\ge R_0+Gt$ we obtain
+\[
+ p(x)\le\Phi\left(\frac{R_0+Gt-\sigma(x)}{\beta\sqrt t}\right)\le\tfrac12,
+ \qquad
+ I(p(x))\le\sphi\left(\frac{R_0+Gt-\sigma(x)}{\beta\sqrt t}\right).
+\]
+The scale here is $\beta\sqrt t$ since~\eqref{eq:outside} involves
+$\beta B_t$ itself. This gives an integrable majorant for $I(p)$
+outside a bounded set. Applying~\eqref{eq:per} with its factor $1/k_t$,
+we obtain finite total perimeter in expectation and hence almost surely.
+\end{proof}
+
+\begin{cor}[Convergence of phase indicators]\label{cor:L1}
+Under the hypotheses of Theorem~\ref{th:main}, on an event of
+probability one the indicators of the discrete phases at level zero converge in
+$L^1_{\loc}$ in space-time to $\mathbf 1_{\{U<0\}}$ along all the
+approximations in that theorem.
+\end{cor}
+\begin{proof}
+By Theorem~\ref{th:front} and Fubini's theorem, the space-time zero set is almost
+surely Lebesgue null. Away from this set the strict-sign inclusions
+in the proof of Theorem~\ref{th:main} give pointwise convergence.
+We conclude by dominated convergence on compact cylinders.
+\end{proof}
+
+\subsection{Sharpness}
+\begin{prop}[Sharpness of the Gaussian bounds]\label{prop:sharp}
+For $g=0$ and $M=0$ the bounds~\eqref{eq:per}--\eqref{eq:profile} are sharp even among bounded Lipschitz domains. For each fixed $M>0$ the same bounds with $k_t$ from~\eqref{eq:kt} are sharp over half-spaces and bounded forcings with spatial Lipschitz constant $M$, allowing the bound $G$ to vary.
+\end{prop}
+\begin{proof}
+We first consider the half-space $H=\{\xi\cdot x\le0\}$ with
+$\psi(\xi)=1$ and take $g=0$. Writing $k=\beta\sqrt t$, we have
+\[
+ U(x,t)=\xi\cdot x+\beta B_t,\qquad
+ q(x)=\Phi^{-1}(p(x))=-\xi\cdot x/k .
+\]
+Since $q$ is deterministic and $\psi(\nabla q)=1/k$, the coarea
+formula~\eqref{eq:coarea} gives equality in the first inequality of~\eqref{eq:per}. We approach the second bound by taking balls shrinking
+to a point $x$ of the initial plane. At such a point
+$\gdist(x,\partial F)=|\beta B_t|$, which gives equality in~\eqref{eq:tube}. Moreover, equality holds in~\eqref{eq:profile} whenever
+$|\xi\cdot(y-x)|=\sigma(x-y)$.
+
+To obtain bounded examples we intersect $H$ with closed Euclidean balls
+centered at the origin and let their radii tend to infinity. These
+convex bodies are closures of bounded Lipschitz domains and their
+signed distances converge locally uniformly to $s_H$, with a common
+Lipschitz bound. By Proposition~\ref{prop:stab} the solutions converge
+locally uniformly for every continuous path. For each fixed $t>0$ and $x$, the limiting affine function is almost surely nonzero at $x$. Thus the occupation probabilities converge pointwise, which
+also gives sharpness in~\eqref{eq:profile}. For every path the limiting
+plane has Lebesgue measure zero, so both phase indicators converge in
+$L^1_{\loc}$. By lower semicontinuity of perimeter and Fatou's lemma
+we obtain the lower bound for the limiting expected perimeter on
+each bounded open $O$. The reverse bound follows from~\eqref{eq:per}
+and dominated convergence.
+
+If the limiting plane meets the interior of a closed $\sigma$-ball
+of positive radius, both strict signs occur there and persist for all
+sufficiently large approximants. Since $\beta B_t$ has a density,
+the probability that the limiting plane is tangent to the ball is zero.
+This proves sharpness in~\eqref{eq:tube} for balls centered on the
+initial plane.
+
+Let us now fix $M>0$. To recover the scale $k_t$ we approximate a
+linear forcing by bounded ones. For $L>0$ we set
+$\chi_L(u)=\max\{-L,\min\{u,L\}\}$ and take
+$g_L(x)=M\chi_L(\xi\cdot x)$ with initial function $\xi\cdot x$.
+Thus $G=ML$. Every discrete phase remains a half-space
+$\{\xi\cdot x\le b_j\}$. Indeed, the resolvent fixes
+$\xi\cdot x-b_j+hM\chi_L(\xi\cdot x)$ since any constant field in
+$\partial\phi(\xi)$ calibrates this function. At initial level
+$\lambda$ we obtain
+\[
+ b_{j+1}+hM\chi_L(b_{j+1})=b_j-\Delta_jw,\qquad b_0=\lambda .
+\]
+At level zero these iterates converge uniformly on compact time intervals to the continuous solution of
+\[
+ b_L(u)=-w(u)-M\int_0^u\chi_L(b_L(v))\dd v.
+\]
+Indeed, the inverse of $b\mapsto b+hM\chi_L(b)$ is $1$-Lipschitz,
+and the sum of the local errors up to time $t$ is at most $Mt$ times
+the modulus of continuity of $b_L$ at $h$. By the same contraction,
+the iterates at initial levels $\pm\ell$ stay within $\ell$ of those at
+zero. Choosing $\ell$ smaller than the $\sigma$-distance of a given point from
+the plane $\xi\cdot x=b_L(t)$, we deduce from~\eqref{eq:levels} the
+strict signs on the two sides of the plane. Continuity then identifies
+the front.
+
+For $w=\beta B$ the solution without truncation is
+\[
+ b_\infty(u)=-\beta\int_0^u e^{-M(u-v)}\dd B_v .
+\]
+For each path we have $b_L=b_\infty$ on $[0,t]$ as soon as
+$L>\sup_{[0,t]}|b_\infty|$. By~\eqref{eq:bridge}, $b_\infty(t)=-k_t A$,
+so the limiting occupation probability is $\Phi(-\xi\cdot x/k_t)$.
+The preceding computation for half-spaces therefore applies with $k=k_t$.
+As $L\to\infty$ we obtain convergence of the occupation and intersection
+probabilities by bounded convergence. The same argument applies to
+the expected perimeters on any bounded open set, since the perimeters
+are bounded uniformly by those of plane sections in an enclosing ball.
+This concludes the proof.
+\end{proof}
+
+\section{Times at which the front has positive volume}\label{sec:time}
+
+We estimate the volume swept out by the front in a short time interval.
+The intersection estimate at the initial time of the interval will
+then allow us to bound the number of intervals needed to cover the
+exceptional times.
+
+\begin{proof}[Proof of Theorem~\ref{th:time}]
+We fix $0<t_0<T$, a closed bounded box $Q$ and $\eta>0$, and use
+the bounds $G,M$ on $[0,T+1]$. For deterministic $s\in[t_0,T]$
+and $0<\delta\le1$ we set
+\[
+ R=\max\left\{8\sqrt{N\delta/c_0},\
+ \frac{4}{c_0}\left(G\delta+
+ \beta\sup_{s\le v\le s+\delta}|B_v-B_s|\right)\right\}.
+\]
+We have the pathwise inclusion
+\begin{equation}\label{eq:swept}
+ \bigcup_{s\le v\le s+\delta}\Gamma_v
+ \subset\{x:\gdist(x,\Gamma_s)\le C_0R\}.
+\end{equation}
+Indeed, if the distance is larger, then $W_R(x)$ misses $\Gamma_s$.
+By continuity and connectedness, $U(\cdot,s)$ has one strict sign
+on this compact ball, with a uniform margin. The choice of $R$
+ensures~\eqref{eq:duration}. Proposition~\ref{prop:range} preserves
+this sign at $x$ through $s+\delta$.
+
+By causality $\Gamma_s$ depends only on the past. It is therefore
+independent of $R$, which depends only on the future increments.
+By Brownian scaling $\EE R\le C\sqrt\delta$. Conditioning on $R$ in~\eqref{eq:swept} and applying~\eqref{eq:tube} to the entire front
+by Theorem~\ref{th:front}, we obtain, since $k_s\ge k_{t_0}>0$,
+\[
+ \EE\left|Q\cap\bigcup_{s\le v\le s+\delta}\Gamma_v\right|
+ \le \frac{\sqrt{2/\pi}\,C_0|Q|}{k_{t_0}}\EE R
+ \le C_{Q,t_0,T}\sqrt\delta .
+\]
+The swept subset of $Q$ is compact. Its membership is measurable by
+taking the minimum of $|U(x,v)|$ over the compact time interval.
+
+We cover $[t_0,T]$ by consecutive intervals of length $\delta$ starting
+at $t_0$ and keep those for which the swept volume in $Q$ is at least
+$\eta$. The intervals we keep cover
+\[
+ D=\{t\in[t_0,T]:|Q\cap\Gamma_t|\ge\eta\}.
+\]
+By Markov's inequality we keep each interval with probability at most
+$C_{Q,t_0,T}\sqrt\delta/\eta$. Thus the number $N_\delta$ of intervals
+in this cover satisfies $\EE N_\delta\le C_{Q,t_0,T,\eta}\delta^{-1/2}$.
+Taking $\delta_n=2^{-n}$, we deduce that
+\[
+ \HH^{1/2}(D)\le C\liminf_{n\to\infty}\delta_n^{1/2}N_{\delta_n}.
+\]
+The right-hand side has finite expectation by Fatou's lemma.
+Taking a countable exhaustion by boxes and time intervals and choosing
+$\eta=1/j$, $j\in\N$, we conclude that almost surely the positive-volume
+times form a set of Hausdorff dimension at most $1/2$.
+\end{proof}
+
+\section{Comparisons with the unforced flow}\label{sec:examples}
+
+Throughout this section $g=0$. We fix $f=s_{E_0}$ and write $U^{(\beta)}=S^{\beta B}f$ for $\beta\ge0$. In particular, $S^0$ denotes the evolution with signal $w\equiv0$. We write $E_t^{(\beta)}$ and $\Gamma_t^{(\beta)}$ for the negative phase and the front. We first consider fattening and then the local perimeter of the negative phase.
+
+\begin{example}[A smooth surface that fattens without noise]\label{ex:smooth}
+Let $N=3$ and $\phi=\psi=|\cdot|$. For every sufficiently large genus, Ilmanen and White~\cite[Theorem~1.1(i), (iii)]{IW} construct a smooth, compact, connected embedded surface in $\R^3$ whose level set flow fattens. We take $E_0$ to be the closure of the bounded region enclosed by this surface.
+
+To apply their result we first identify our unforced front with the Euclidean level set flow. We truncate $f$ at $1$ to work with bounded data. Since this preserves all sublevels $\lambda<1$ at every step,~\eqref{eq:levels} gives
+\[
+ V=S^0\min\{f,1\}=\min\{U^{(0)},1\}.
+\]
+As $\psi=\phi$ is $\phi$-regular, $V$ is a distributional level set solution by~\cite[Theorems~5.7(i) and~5.9(ii)]{CMNP}. Fix $C>\|V\|_\infty$. By~\cite[Definition~2.5 and Lemma~2.9]{CMNP}, for almost every $\lambda<C$ the function
+\[
+ V_\lambda=C-(C-\lambda)\mathbf 1_{\{V\le\lambda\}}
+\]
+is a viscosity supersolution up to and including the extinction time $T_\lambda$ of the sublevel. Indeed, if a test function touches $V_\lambda$ from below at $(x,T_\lambda)$, it still touches it at the same point when we restrict the neighborhood to $t\le T_\lambda$. The terminal assertion of the lemma therefore applies. After extinction $V_\lambda$ is constant. Taking the infimum over these levels, we recover $V$, which is a supersolution by continuity and viscosity stability. Applying the same argument to $-V$ gives the subsolution property.
+
+We choose $R$ with $E_0\subset W_R(0)$. Each discrete sublevel at
+$\lambda<1$ lies in the discrete evolution of $W_{R+1}(0)$ by comparison.
+By the radial resolvent formula~\eqref{eq:radialres} in the proof of Lemma~\ref{lem:radius},
+each nonempty update of this ball satisfies
+\[
+ r_j=r_{j+1}+(N-1)h/r_{j+1},\qquad
+ r_j^2-r_{j+1}^2\ge 2(N-1)h .
+\]
+Thus $V=1$ for $|x|>R+1$ or $t>(R+1)^2/(2(N-1))$, by~\eqref{eq:levels} and $V\le1$. This verifies the condition at infinity
+in~\cite[(5.6)]{ES}. Uniqueness and independence of the defining
+function~\cite[Theorems~3.2 and~5.1]{ES} identify $\Gamma_t^{(0)}$
+with the Euclidean level set flow of $\partial E_0$.
+In particular $\Int\Gamma_t^{(0)}\ne\varnothing$ for some $t>0$.
+The smooth boundary satisfies~\eqref{eq:por}, so for each fixed $\beta>0$,
+Theorem~\ref{th:main} gives
+\[
+ \PP\big(\Int\Gamma_t^{(\beta)}=\varnothing\ \text{for all }t>0\big)=1 .
+\]
+\end{example}
+
+Hereafter in this section $N=2$, $\phi=\psi=\|\cdot\|_1$ and $\rho=\sigma=\|\cdot\|_\infty$.
+
+\begin{example}[Two squares touching at one corner]\label{ex:touch}
+Consider the configuration in~\cite[Figure~3]{GP},
+\[
+ E_0=[0,1]^2\cup[-1,0]^2,\qquad c_\pm=\pm(1/2,1/2).
+\]
+The boundary fails to be a Lipschitz graph at the origin. Nevertheless, in any interval of length $2d$ we can choose a point at distance at least $d/5$ from $\{-1,0,1\}$. Applying this observation to both coordinates gives~\eqref{eq:por}. We show directly that $\Gamma_t^{(0)}$ has interior for every $0<t<1/8$.
+
+For $a(t)=\sqrt{1-4t}$ and $r(t)=\sqrt{1/4-2t}$ we set
+\[
+ K_t=[0,a(t)]^2\cup[-a(t),0]^2,\qquad
+ A_t=\bigcup_{\pm}\{x:\rho(x-c_\pm)<r(t)\}.
+\]
+We claim that for $0<t<1/8$
+\begin{equation}\label{eq:squarebarriers}
+ K_t\subset\{U^{(0)}(\cdot,t)\le0\},\qquad E_t^{(0)}\subset A_t .
+\end{equation}
+
+Thus the shaded region in the right panel of Figure~\ref{fig:squares} lies in the unforced front.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(270,110)
+\put(60,62){\color{navy}\rule{44pt}{44pt}}
+\put(16,18){\color{navy}\rule{44pt}{44pt}}
+\put(210,62){\color{navy!75}\rule{34.785pt}{34.785pt}}
+\put(175.215,27.215){\color{navy!75}\rule{34.785pt}{34.785pt}}
+\put(221,73){\color{white}\rule{22pt}{22pt}}
+\put(177,29){\color{white}\rule{22pt}{22pt}}
+\put(60,4){\makebox(0,0){\small $t=0$}}
+\put(210,4){\makebox(0,0){\small $t=3/32$}}
+\end{picture}
+\caption{The initial set $E_0$ and the region $K_t\setminus A_t$ at the same scale. The white squares in the right panel form $A_t$.}
+\label{fig:squares}
+\end{figure}
+
+We verify the distance inequalities in~\cite[Definition~2.2]{CMNP}.
+We continue $K$ up to $t=1/4$, retaining the origin at that time, and set it
+empty thereafter. We let $A_t=\varnothing$ for $t\ge1/8$. The families $K$
+and $A^c$ are closed in space-time and left continuous in the Kuratowski sense.
+
+For $K$, let $d=\dist_\rho(\cdot,K_t)$ in its exterior. In the mixed-sign quadrants
+\[
+ d=\max\{\min\{|x_1|,|x_2|\},\rho(x)-a(t)\}.
+\]
+There $z=(\operatorname{sgn}x_1,\operatorname{sgn}x_2)$ belongs to
+$\partial\phi(\nabla d)$ almost everywhere and $\Div z=0\le\partial_t d$.
+In the positive quadrant outside $K_t$ we have $d=\rho(x)-a(t)$.
+We choose $z_i=2x_i/\rho(x)-1$ there and extend by odd reflection to the
+negative quadrant. The field calibrates $\nabla d$ since in the positive
+quadrant its maximizing coordinate equals one and $|z_i|\le1$. Moreover,
+\[
+ \Div z=2/\rho(x)\le 2/a(t)=\partial_t d,\qquad \Div z\le 2/d .
+\]
+The traces match across the diagonals and across the axes in the exterior.
+Thus the inequalities hold distributionally, with the positive part of the
+divergence bounded on each $\{d\ge\delta\}$, $\delta>0$. This proves that $K$
+is a superflow.
+
+For $A^c$, inside either open square let $s=\rho(x-c_\pm)$. The distance
+to the complement is $d=r(t)-s$. The field $z=-(x-c_\pm)/s$ calibrates
+$\nabla d$ and satisfies $\Div z=-1/s\le-1/r(t)=\partial_t d$.
+The singularity is locally integrable and carries no point mass, since
+the flux through a square of radius $\delta$ about its center is $O(\delta)$.
+Hence $A^c$ is a superflow and $A$ is a subflow.
+
+For this $\phi$-regular mobility, the scheme limit is a distributional level set
+solution by~\cite[Theorems~5.7(i) and~5.9(ii)]{CMNP}. For almost every
+$\lambda>0$, we compare $K$ with the subflow $\{U^{(0)}<\lambda\}$ and
+the superflow $\{U^{(0)}\le-\lambda\}$ with $A$. Both initial gaps are at
+least $\lambda$ since $K_0=E_0$, $A_0=\Int E_0$ and $f=s_{E_0}$.
+The comparison theorem~\cite[Theorem~2.7]{CMNP} and passage to zero through
+these levels prove~\eqref{eq:squarebarriers}. In particular
+\[
+ (0,1/2-r(t))^2\subset K_t\setminus A_t\subset\Gamma_t^{(0)} .
+\]
+For each fixed $\beta>0$, Theorem~\ref{th:main} excludes an open patch in
+$\Gamma_t^{(\beta)}$ at every positive time almost surely.
+\end{example}
+
+\subsection*{Stationary slabs and local perimeter}
+Both perimeter comparisons use the same observation. If a Lipschitz datum
+$f$ depends only on $x_1$, we have $S^0f=f$ at every time. Indeed, for
+$u=x_1-c$ and $a>0$,
+\[
+ J_h(|u|-a)=\max\{|u|,\sqrt{2h}\}-a .
+\]
+The field $(z(u),0)$ with
+$z(u)=h^{-1}\int_0^u(\sqrt{2h}-|v|)_+\dd v$ satisfies~\eqref{eq:res}.
+Its first component has absolute value at most one and equals
+$\operatorname{sgn}u$ outside the flat part. Thus the closed slab $|u|\le a$
+and the open slab $|u|<a$ are stationary under their respective updates
+when $2h<a^2$. If $f(x)<\lambda$, a closed vertical slab about $x$ lies in
+$\{f\le\lambda\}$. If $f(x)>\lambda$, an open one lies in $\{f>\lambda\}$.
+Comparison for the closed phase and its strict complement preserves these
+inclusions for all sufficiently small $h$, depending on $x,\lambda$.
+Using~\eqref{eq:levels}, we let $h\downarrow0$ and then let $\lambda$ approach
+$f(x)$ from both sides. No common lower bound on the slab widths is required.
+
+\begin{example}[An unforced front of infinite local length]\label{ex:strips}
+Let
+\[
+ E_0=\left(\{0\}\cup\bigcup_{j\ge0}[4^{-j}/2,4^{-j}]\right)\times\R,
+ \qquad O=(-1,1)^2 .
+\]
+This set is the closure of its interior. To verify~\eqref{eq:por} we first consider $|x_1|\le d/2$, in which case we move left by $d$. For $x_1<-d/2$ we can use $x$ itself. If $x_1>d/2$, the interval $[x_1,x_1+d]$ meets at most two positive endpoints, since the ratio of its extreme points is less than three and the endpoints are consecutive powers of two. We choose the midpoint of a subinterval of length at least $d/3$ with no endpoint in its interior. This proves~\eqref{eq:por} with constant $1/6$.
+
+By stationarity, the unforced front has infinite length in $O$ at every
+time. The unforced local perimeter is also infinite, since each isolated
+endpoint in $(0,1)$ contributes a vertical segment of length two, as seen
+by restricting to disjoint open strips about finitely many of them.
+For each fixed $t>0$ and $\beta>0$, Theorems~\ref{th:geometry}
+and~\ref{th:front} give
+\[
+ \EE\HH^1(\Gamma_t^{(\beta)}\cap O)
+ \le\EE P_\psi(E_t^{(\beta)};O)
+ \le\frac{4}{\beta\sqrt{2\pi t}},
+\]
+since $\psi(\nu)\ge1$ for Euclidean unit normals.
+\end{example}
+
+\begin{example}[Local perimeter for a crystalline flow]\label{ex:polygon}
+Let $O=(0,1)^2$. At fixed $t>0$ the unforced perimeter in $O$ can be
+arbitrarily large even among bounded connected Lipschitz domains.
+Let $J$ be a union of $m$ pairwise disjoint nondegenerate closed intervals
+in $(0,1)$. For $R>1$ take
+\[
+ E_{0,R}=(J\times[-R,R])\cup([0,1]\times[-R-1,-R]).
+\]
+The lower rectangle joins the vertical rectangles into the closure of a
+connected polygonal Lipschitz domain. As $R\to\infty$ the signed distances
+eventually agree on each compact set with $f_\infty=s_{J\times\R}$.
+All have Lipschitz constant one in $\sigma$.
+
+By Proposition~\ref{prop:stab} and stationarity,
+$S^0s_{E_{0,R}}(\cdot,t)\to f_\infty$ locally uniformly. We choose one abscissa in
+the interior of each interval and one in each of the $m+1$ gaps in $(0,1)$.
+For all sufficiently large $R$ the strict signs alternate on the corresponding
+vertical segments over $[0,1]$. By continuity these signs persist on open
+vertical strips. Hence on almost every horizontal slice in $O$ the phase
+indicator has variation at least $2m$.
+
+Let $E_{t,R}^{(\beta)}$ denote the negative phase starting from $E_{0,R}$.
+If the unforced perimeter is finite, the slicing formula~\cite[Theorem~3.103, (3.100)]{AFP} gives
+$P_\psi(E_{t,R}^{(0)};O)\ge |D_1\mathbf{1}_{E_{t,R}^{(0)}}|(O)\ge 2m$.
+The lower bound also holds for infinite perimeter. Given $\beta>0$, we choose
+$m$ with $2m>1/(\beta\sqrt{2\pi t})$ and then $R$ sufficiently large.
+By~\eqref{eq:per}, for this same polygon we have
+\[
+ \EE P_\psi(E_{t,R}^{(\beta)};O)
+ \le\frac{1}{\beta\sqrt{2\pi t}}<2m\le P_\psi(E_{t,R}^{(0)};O).
+\]
+\end{example}
+
+\section{Extinction and Wulff shapes}\label{sec:extinction}
+
+\subsection{Lifetime with deterministic forcing}
+We use the Gaussian coordinate at time $s$ to estimate the probability of extinction in $(s,t]$. The idea is that, if the negative phase contains a sufficiently large ball at time $s$, Proposition~\ref{prop:range} prevents extinction up to and including time~$t$.
+
+\begin{proof}[Proof of Theorem~\ref{th:ext}~\textup{(i), (ii)}]
+Let $f=s_{E_0}$ and choose $R_0$ with $E_0\subset\{\sigma\le R_0\}$. By~\eqref{eq:outside}, for each path $U$ is coercive in space, uniformly on bounded time intervals. In particular, $\mu(t)=\min_x U(x,t)$ is continuous. Since $E_0$ has nonempty interior, $\mu(0)<0$. Thus $T_E$, the first time at which $\mu$ is nonnegative, is positive. If $T_E$ is finite, then $\mu(T_E)=0$.
+
+Once $\mu(s)\ge0$, the negative phase stays empty. Indeed, given $t>s$ and $x\in\R^N$, we choose $R$ large enough for~\eqref{eq:duration} to hold with $a=t-s$. At time $s$ the solution on $W_R(x)$ lies between zero and its maximum on this ball. Proposition~\ref{prop:range} preserves this range at $x$ through time $t$. Consequently
+\[
+ \{T_E>t\}=\{E_t^-\ne\varnothing\}.
+\]
+This event is measurable since strict negativity can be tested at rational points.
+
+We fix $0<s<t$, take $G,M$ on $[0,t]$, put $\Delta=t-s$ and use the decomposition~\eqref{eq:bridge} at time~$s$. Let $Y(u)=B_{s+u}-B_s$. By independence of future increments, the standard normal variable $A$ is independent of the pair $(Z,Y)$.
+
+Only the lower threshold $q=q_-$ of Lemma~\ref{lem:q} at time $s$ enters the argument. By the last assertion of the lemma, $q$ is finite and tends to $-\infty$ at infinity. Hence it attains its maximum $q_*$. Since $q_*=\sup_{x\in\Q^N} q(x)$, this maximum is measurable in $Z$. We set
+\[
+ R=\max\left\{8\sqrt{N\Delta/c_0},\
+        \frac{4}{c_0}\left(G\Delta+\beta\sup_{0\le u\le\Delta}|Y(u)|\right)\right\}.
+\]
+This choice satisfies~\eqref{eq:duration} with $a=\Delta$.
+
+On $\{s<T_E\le t\}$ the phase $E_s^-=\{q>A\}$ is nonempty, so $A<q_*$. If $q_*-A>C_0R/k_s$, we choose a maximizer $x_*$ of $q$. For $y\in W_R(x_*)$,~\eqref{eq:qlip} gives
+\[
+ q(y)\ge q_*-\sigma(y-x_*)/k_s\ge q_*-C_0R/k_s>A .
+\]
+Thus $U(\cdot,s)$ has strictly negative maximum on this compact ball. By Proposition~\ref{prop:range} it remains strictly negative on $W_{R/4}(x_*)$ through time $t$, contradicting extinction.
+
+We have therefore proved the inclusion
+\[
+ \{s<T_E\le t\}\subset\{q_*-C_0R/k_s\le A<q_*\}.
+\]
+Given $(Z,Y)$, the interval on the right is fixed. In particular, we need no measurable choice of the maximizer. Bounding the normal density by $1/\sqrt{2\pi}$, we obtain
+\[
+ \PP(s<T_E\le t)\le\frac{C_0}{k_s\sqrt{2\pi}}\EE R .
+\]
+Let $R'$ be the same radius with the term $G\Delta$ removed. Then $R\le R'+4G\Delta/c_0$. By Doob's $L^2$ inequality,
+\[
+ \EE (R')^2\le\frac{64N\Delta}{c_0}
+ +\frac{16\beta^2}{c_0^2}\EE\sup_{0\le u\le\Delta}|Y(u)|^2
+ \le 64\Delta\left(\frac{N}{c_0}+\frac{\beta^2}{c_0^2}\right).
+\]
+By the Cauchy--Schwarz inequality we obtain~\eqref{eq:forcedholder}. On compact subintervals of $(0,\infty)$ we can use a common $M$, so that $k_s$ is bounded away from zero.
+
+For $g=0$ we take $G=M=0$ to obtain~\eqref{eq:holder}. Almost surely $\beta B_u>R_0$ for some finite $u$. By~\eqref{eq:outside} with $G=0$ we then have $U(\cdot,u)>0$ everywhere, whence $T_E\le u$.
+\end{proof}
+
+\begin{remark*}
+At any finite $T_E$ the front is nonempty since $\mu(T_E)=0$, whereas the negative phase is empty. Thus the first identity in~\eqref{eq:slice} fails at extinction. If $E_0$ also satisfies the hypotheses of Theorem~\ref{th:main}, almost surely the entire front is empty at each $t>T_E$. Indeed, by~\eqref{eq:closure} a zero at such a time would be approached by negative points at times strictly greater than $T_E$, contrary to the persistence of extinction.
+\end{remark*}
+
+\subsection{A radial solution for the natural mobility}
+We now assume $g=0$ and $\psi=\phi$. We write $W_r=W_r(0)$ and denote by $T_r$ the extinction time of the negative phase starting from $W_r$.
+
+\begin{lemma}[Evolution of a Wulff shape]\label{lem:radius}
+Let $r>0$ and let $R$ solve
+\begin{equation}\label{eq:radius}
+ R_t=r-\int_0^t\frac{N-1}{R_s}\dd s-\beta B_t
+\end{equation}
+up to its first hitting time of zero. This hitting time equals $T_r$ and, for $0<t<T_r$, we have $E_t^-=\Int W_{R_t}$ and $\Gamma_t=\partial W_{R_t}$.
+\end{lemma}
+\begin{proof}
+The equation has a unique positive solution up to its maximal lifetime by local Lipschitz continuity of the drift away from zero. Almost surely that lifetime is finite, since $R_t\le r-\beta B_t$. On a finite lifetime the increasing integral is bounded by continuity of the path and positivity of $R$. Hence $R$ has a limit, necessarily zero by local continuation.
+
+To identify this radius with that of the evolving set we recall the radial resolvent formula of~\cite[(4.6) in the preprint]{CMP}. With $a=\sqrt{(N+1)h}$ and $m=a+(N-1)h/a$ we have
+\begin{equation}\label{eq:radialres}
+ J_h\rho(x)=
+ \begin{cases}
+  m,&\rho(x)\le a,\\
+  \rho(x)+(N-1)h/\rho(x),&\rho(x)>a .
+ \end{cases}
+\end{equation}
+For completeness, we verify the formula. We take $Z(x)=x/\rho(x)$ outside $W_a$ and
+\[
+ Z(x)=\left(\frac{m}{Nh}-\frac{\rho(x)}{(N+1)h}\right)x
+\]
+inside. Since $m=2Nh/a$, the fields agree on $\partial W_a$ and $\rho(Z)=2v-v^2\le1$ inside, where $v=\rho(x)/a$. Direct differentiation gives~\eqref{eq:res}. No smoothness of $\rho$ is needed.
+
+Since $s_{W_r}=\rho-r$, the closed update is empty if $R^h_j-\beta\Delta_jB<m$. At equality it is $W_a$. Whenever the update is nonempty its radius $R^h_{j+1}\ge a$ solves
+\begin{equation}\label{eq:discrad}
+ R^h_{j+1}+\frac{(N-1)h}{R^h_{j+1}}=R^h_j-\beta\Delta_jB
+\end{equation}
+on the increasing branch.
+
+We fix $T$ strictly less than the hitting time and put $d=\min_{[0,T]}R>0$. We extend $u\mapsto(N-1)/u$ from $[d/2,\infty)$ to a bounded Lipschitz function $F$ with Lipschitz constant $L$. For $hL<1$ the corresponding implicit equation has a unique solution at each step. If $\widetilde R_j$ denotes the resulting iterate starting from $r$, we subtract~\eqref{eq:radius} at the grid times. For $e_j=\widetilde R_j-R_{jh}$ we obtain
+\[
+ (1-hL)|e_{j+1}|\le |e_j|+h\,\omega_{F(R)}(h),
+\]
+where $\omega_{F(R)}$ is the modulus of continuity of $F(R)$ on $[0,T]$. Iteration gives uniform convergence there. In particular for small $h$ the iterates exceed $d/2>a$ and coincide with~\eqref{eq:discrad}.
+
+By continuous dependence up to $T$, the argument applies also to initial radii $r\pm\ell$ for $\ell>0$ small. The corresponding Wulff shapes are the initial phases at levels $\pm\ell$. If $\rho(x)<R_t$, we can decrease $r$ by $\ell$ and still have $x$ strictly inside the limiting ball at time $t$. Thus for small $h$ the point $x$ belongs to the discrete phase at level $-\ell$. By~\eqref{eq:levels}, $U(x,t)\le-\ell<0$. Similarly, if $\rho(x)>R_t$, we increase $r$ by $\ell$ and obtain $U(x,t)\ge\ell>0$. Spatial continuity gives equality on the sphere. At the hitting time, continuity in time precludes a negative value away from the origin, and spatial continuity then precludes one at the origin.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:ext}~\textup{(iii)}]
+We first identify the law of $T_r$. Setting $X=R/\beta$ and $W=-B$ in~\eqref{eq:radius}, we find
+\[
+ \mathrm dX_t=\mathrm dW_t+\frac{\delta-1}{2X_t}\dd t,\qquad
+ X_0=\frac r\beta,\qquad \delta=1-\frac{2(N-1)}{\beta^2}.
+\]
+Thus $X$ is a Bessel process of dimension $\delta$, stopped at zero. The dimension may be negative. Since $1-\delta/2=\alpha$, the classical hitting-time formula gives
+\[
+ T_r\ \stackrel{\mathrm{law}}{=}\ \frac{r^2}{2\beta^2\gamma_\alpha}
+\]
+(see~\cite[\S2.1, (13)--(15) in the research report]{GY}).
+
+We give a direct proof of this identity. For $r,t>0$ let
+\[
+ H(r,t)=\frac{1}{\Gamma(\alpha)}
+      \int_0^{r^2/(2\beta^2t)} u^{\alpha-1}e^{-u}\dd u .
+\]
+Direct differentiation gives
+\[
+ \partial_t H=\tfrac12\beta^2\partial_{rr}H-(N-1)\partial_rH/r,\qquad
+ H(0,t)=0,\qquad H(r,0+)=1 .
+\]
+For $0<s<t$ we apply It\^o's formula to $H(R_u,t-u)$ up to time $s$ or the first exit of $R$ from $(\eps,L)$, whichever occurs first. We now let $L\uparrow\infty$ and $\eps\downarrow0$. Since $0\le H\le1$ and $H(0,t-u)=0$ for $u\le s$, bounded convergence gives
+\[
+ H(r,t)=\EE\big[\mathbf 1_{\{T_r>s\}}H(R_s,t-s)\big],
+\]
+where the integrand is zero after killing. As $s\uparrow t$ it converges to one on $\{T_r>t\}$ and to zero on $\{T_r<t\}$. Thus
+\[
+ \PP(T_r>t)\le H(r,t)\le \PP(T_r\ge t).
+\]
+We have equality at every continuity point of the law. Approaching any $t>0$ from above through such points gives $\PP(T_r>t)=H(r,t)$ by right continuity, as claimed.
+
+We now use the same path for $E_0$ and for the two Wulff shapes in part~\textup{(iii)}. Since signed distances reverse inclusion, comparison and translation invariance give $T_{r_-}\le T_E\le T_{r_+}$. This proves~\eqref{eq:tails}. Taking moments of the two comparison times, we obtain for $0<p<\alpha$
+\begin{equation}\label{eq:mombounds}
+ \left(\frac{r_-^2}{2\beta^2}\right)^p\frac{\Gamma(\alpha-p)}{\Gamma(\alpha)}
+ \le \EE T_E^p\le
+ \left(\frac{r_+^2}{2\beta^2}\right)^p\frac{\Gamma(\alpha-p)}{\Gamma(\alpha)} .
+\end{equation}
+For $p\ge\alpha$ the lower comparison time has infinite $p$th moment, since the integral of $u^{\alpha-p-1}e^{-u}$ diverges at zero. This proves~\eqref{eq:moments}.
+\end{proof}
+
+\begin{example}[Lifetime of a square]
+In the plane, take $\psi(p)=\phi(p)=|p_1|+|p_2|$. The Wulff shape is the square $[-r,r]^2$. Before extinction its four facets move according to~\eqref{eq:radius} and
+\[
+ \mathrm d(R_t^2)=(\beta^2-2)\dd t-2\beta R_t\dd B_t.
+\]
+The mean lifetime is $r^2/(2-\beta^2)$ for $\beta^2<2$ and infinite otherwise. For $\beta^2=2$ the Bessel dimension is zero and the survival probability equals $1-\exp(-r^2/(4t))$.
+\end{example}
+
+\appendix
+\section{Local stability of the level functions}\label{app:stab}
+
+Throughout Appendices~\ref{app:stab}--\ref{app:graph} the deterministic forcing in~\eqref{eq:spde} is zero. We reuse $g$ and $G$ for the derivative of a smooth or Lipschitz signal and its bound.
+
+We prove Proposition~\ref{prop:stab}. Since the initial functions converge only locally, we cannot compare them by adding small constants on the whole space. We first identify the limit of the discrete phases by the distributional formulation of~\cite{CMP,CMNP}. We then use the estimate of Appendix~\ref{app:mob} to remove the regularity assumption on the mobility.
+
+\subsection{\texorpdfstring{$\phi$}{Phi}-regular mobilities}
+Assume that $\psi$ is $\phi$-regular and write $\psi=\psi_0+\eps\phi$, where $\eps>0$ and $\psi_0$ is convex and positively one-homogeneous. This includes the natural mobility. In view of~\eqref{eq:contract}, we may first approximate $w$ on $[0,T]$ by a fixed smooth path $v$ with bounded derivative on the half-line. We set $G=\|\dot v\|_\infty$.
+
+\smallskip\noindent\emph{Compactness and convergence of the phases.}
+We interpolate $S_{h_n}^v f_n$ linearly between grid times. By~\eqref{eq:timemod} the interpolation error is at most $CK(\sqrt{h_n}+Gh_n)$. The same estimate and the spatial Lipschitz bound give equicontinuity, while~\eqref{eq:disp} gives local boundedness. Thus, up to a subsequence, $S_{h_n}^v f_n$ converges locally uniformly on $\R^N\times[0,\infty)$ to a continuous function $V$ with $V(\cdot,0)=f$.
+
+Fix $\lambda\in\R$. We choose compact cylinders exhausting space-time sufficiently slowly that the errors of uniform convergence on these cylinders are smaller than $\eta_n/2$ for some $\eta_n\downarrow0$. Then the closed discrete phases at level $\lambda+\eta_n$ converge to $\{V\le\lambda\}$ in the Kuratowski sense. Indeed, by~\eqref{eq:levels}, every point of this closed set eventually belongs to the discrete phase and every convergent sequence of phase points has its limit in the set. Similarly the complementary phases at level $\lambda-\eta_n$ converge to $\{V\ge\lambda\}$. Both conclusions hold also for the initial slices.
+
+\smallskip\noindent\emph{Estimates for the distance.}
+We show that each limit $P$ is a superflow in the sense of~\cite[Definition~2.2]{CMNP}, with forcing $g=\dot v$ for the closed update and $g=-\dot v$ for the strict update. Suppressing the index $n$, we write $P_j$ for the phase at time $jh$ and $d_j=\gdist(\cdot,P_j)$. For a nonempty proper phase, we set $u_j=J_h s_{P_j}+h\bar g_j$, where $\bar g_j$ is the cell average of $g$, and denote the corresponding field by $z_j$. On cells with empty or full phase we set $z_j=0$. If $d=d_j(x)\in(0,\infty)$, we claim that
+\begin{align}
+ \Div z_j(x)&\le N/(\eps d),\label{eq:fluxbound}\\
+ d_{j+1}(x)&\ge d-h(G+2N/(\eps d))
+ \quad\text{if } h(G+2N/(\eps d))<d/2 .\label{eq:dstep}
+\end{align}
+Indeed, the support function of a closed $\sigma$-ball of radius $a$ centered at the origin is $a\psi_0+a\eps\phi$. Thus every such ball is a union of translates of $W_{\eps a}$, and Lemma~\ref{lem:ball} applies on the ball with error $Nh/(\eps a)$. We first consider the $\sigma$-ball of radius $d$ centered at a point of $\cl{P_j}$ nearest to $x$. Since $s_{P_j}\le d$ there, we have $J_hs_{P_j}(x)\le d+Nh/(\eps d)$. This proves~\eqref{eq:fluxbound} for the continuous representative of the divergence. To prove~\eqref{eq:dstep} we use the lower bound on the $\sigma$-ball centered at $x$ with radius
+\[
+ d/2<a<d-h(G+2N/(\eps d)).
+\]
+On this ball $u_j\ge d-a-hG-Nh/(\eps a)>0$, so $d_{j+1}(x)\ge a$ for both the closed and the strict update. We now take the supremum over $a$.
+
+To control the loss in distance even near the boundary, we set $Q(r)=\int_0^r\min\{1,s\}\dd s$ for $r\ge0$ and $Q(+\infty)=+\infty$. Then
+\begin{equation}\label{eq:qmono}
+ Q(d_j(x))+Cjh\quad\text{is nondecreasing in }j
+\end{equation}
+for $h\le1$, with $C$ depending only on $\eps,G,N$. Indeed, at a decreasing step covered by~\eqref{eq:dstep} the loss of $Q$ is at most $h\min\{1,d\}(G+2N/(\eps d))$. At any other decreasing step $d\le C\sqrt h$, so $Q(d)\le Ch$. An empty slice stays empty.
+
+We denote the piecewise constant distances by $d_n$ and set $d(x,t)=\gdist(x,P(t))$. For $t_n\to t<s$ we have
+\begin{equation}\label{eq:qbracket}
+ \begin{split}
+ Q(d(x,t))&\le\liminf_n Q(d_n(x,t_n))\\
+ &\le\limsup_n Q(d_n(x,t_n))\le Q(d(x,s))+C(s-t).
+ \end{split}
+\end{equation}
+For the lower bound, if the lower limit is finite, we pass to the limit along a subsequence of almost nearest points. For the upper bound we may assume $P(s)\ne\varnothing$. We approximate a nearest point of $P(s)$ by discrete phase points at times $s_n\to s$ and apply~\eqref{eq:qmono} between $t_n$ and $s_n$.
+
+It follows that $Q(d(x,t))+Ct$ is nondecreasing in time. It is also lower semicontinuous since $P$ is closed, hence left continuous. This gives left continuity of the slices in the Kuratowski sense and persistence of extinction. Letting $s\downarrow t$ in~\eqref{eq:qbracket} gives convergence of the distances at every point of right continuity. Before extinction we may argue on a countable dense set of $x$ and use the spatial Lipschitz bound. We thus obtain locally uniform convergence in space outside a countable set of times, also for the distances shifted by one step. On any compact time interval before extinction, comparison with a later nonempty slice in~\eqref{eq:qmono} gives uniform local bounds.
+
+\smallskip\noindent\emph{Passage to the limit in the exterior.}
+Consider a compact cylinder outside $P$ at positive times before extinction. For large $n$, both the old and new distances $d_n^-,d_n^+$ are bounded away from zero there, since otherwise the cylinder would contain a point of $P$. We index the updated functions $u_n$ and fields $z_n$ by the old time cell. As $u_n$ is $1$-Lipschitz in $\sigma$ and nonpositive on the new phase,
+\[
+ u_n=d_n^-+h_n(\Div z_n+\bar g_n)\le d_n^+.
+\]
+Up to a subsequence, $z_n$ converges to $z$ in the weak-$*$ topology of $L^\infty$. By~\eqref{eq:qbracket} and the local bounds, $d_n^-\to d$ in local $L^1$. Multiplying the inequality by a nonnegative test function and summing by parts in time, we obtain $\partial_t d\ge\Div z+g$ in the exterior. For $\delta>0$, on each compact subset of $\{d>\delta/2\}$ before extinction we have $d_n^-\ge\delta/4$ for large $n$. By~\eqref{eq:fluxbound}, $\Div z\le 4N/(\eps\delta)$ in distributions on this open set. Hence $\Div z$ is a Radon measure in the exterior and its positive part has a bounded density on $\{d\ge\delta\}$ before extinction.
+
+It remains to identify the flux. On a slightly larger exterior cylinder we have $\Div z_n\le C$. For a nonnegative spatial cutoff $\zeta$ supported there,
+\[
+ \int\zeta|\Div z_n|\le 2C\int\zeta+\|z_n\|_\infty\int|\nabla\zeta|.
+\]
+Consequently $u_n-d_n^-=O(h_n)$ in local spatial $L^1$, uniformly in the time cell. The uniform spatial Lipschitz bounds improve this to $o(1)$ in the supremum norm on smaller compact subsets. Hence $u_n\to d$ in $L^1(I;C(K))$ on each cylinder $K\times I$ compactly contained in the exterior before extinction. For a smooth test function $\xi\ge0$ compactly supported in the interior of this cylinder, spatial integration by parts and the same divergence estimate give
+\[
+ \left|\int_I\!\int_K \xi z_n\cdot\nabla(u_n-d)\right|\le C_\xi\int_I\|u_n-d\|_{C(K)}\dd t\longrightarrow0.
+\]
+Since $z_n\cdot\nabla u_n=\phi(\nabla u_n)$ almost everywhere and $\rho(z)\le1$, by lower semicontinuity we obtain
+\[
+ \iint \xi\phi(\nabla d)\le\liminf_n\iint \xi z_n\cdot\nabla u_n
+ =\iint \xi z\cdot\nabla d\le\iint \xi\phi(\nabla d).
+\]
+Thus $z\cdot\nabla d=\phi(\nabla d)$ almost everywhere in the exterior. We may extend $z$ by zero inside the phase.
+
+We have proved for every $\lambda$ that $\{V\le\lambda\}$ and $\{-V\le-\lambda\}$ are superflows with the prescribed initial traces and respective forcings $\dot v$ and $-\dot v$. By~\cite[Definition~2.5]{CMNP}, $V$ is therefore a distributional level set solution. Since $\psi$ is $\phi$-regular, $S^vf$ is a solution in the same sense by~\cite[Theorem~5.9(ii)]{CMNP}. Comparison~\cite[Theorem~2.8]{CMNP} yields $V=S^vf$, so the whole sequence converges. Finally, we apply~\eqref{eq:contract} to $w_n,v$ and to $w,v$. Letting first $n\to\infty$ and then $\|v-w\|_T\to0$, we obtain the first assertion of~\eqref{eq:stability} for $\phi$-regular mobilities.
+
+\subsection{Arbitrary mobilities}
+We approximate $\psi$ by the $\phi$-regular mobilities $\psi_\eps=\psi+\eps\phi$ and write $\sigma_\eps=\psi_\eps^\circ$. Since $\phi\le C_0\psi$, we have
+\[
+ \sigma/(1+C_0\eps)\le\sigma_\eps\le\sigma .
+\]
+For $0<\eps\le1/C_0$, condition~\eqref{eq:ratio} holds with $\theta=C_0\eps$ and $A=\max\{1,C_0,2/c_0\}$. In particular $\Lip_{\sigma_\eps} f_n\le 2K$ and $\Lip_\rho f_n\le C_0K$. The paths $w_n$ and their limit have a common modulus on $[0,T]$. Thus the cost of replacing $\psi$ by $\psi_\eps$ in~\eqref{eq:roughmob} tends to zero uniformly in $n$ and in the mesh. We make this replacement both in the scheme with datum $f_n$ and in the limiting flow with datum $f$. For fixed $\eps$ the first part of the proof applies. Letting first $n\to\infty$ and then $\eps\downarrow0$, we obtain the first assertion for $\psi$.
+
+Finally we choose meshes $h_n^\prime\downarrow0$ such that $S^{w_n}f_n$ and $S_{h_n^\prime}^{w_n}f_n$ differ by at most $1/n$ on $W_n(0)\times[0,T]$. The first assertion applied to these meshes gives the second and completes the proof of Proposition~\ref{prop:stab}.
+
+\section{Changing the mobility uniformly in the mesh}\label{app:mob}
+
+We now prove~\eqref{eq:roughmob}. The main point is to control the error due to the change of mobility in a single step. For this purpose we shall estimate how far an updated phase can extend beyond the initial one under an exterior ball condition.
+
+We fix $\phi$ and write $S_{h,\psi_i}^{w,0}$ for the scheme with mobility $\psi_i$ and zero deterministic forcing. We assume
+\begin{equation}\label{eq:ratio}
+ A^{-1}\rho\le\sigma_i=\psi_i^\circ\le A\rho,\qquad
+ \sigma_i\le(1+\theta)\sigma_j\quad(i,j=1,2)
+\end{equation}
+for $A\ge1$ and $\theta\ge0$. We write $s_P^\sigma$ for the signed distance in the metric $\sigma$. In this appendix constants $C$ depend only on $A,N$. We first consider a Lipschitz signal $w$ with $G=\|\dot w\|_\infty$.
+
+\begin{lemma}[Separation of two sublevels]\label{lem:common}
+Let $u_i=J_hF_i$ for Lipschitz $F_i$. If for some $\lambda>0$
+\[
+ F_1+F_2\ge2\lambda\qquad\text{on }\{\max\{u_1,u_2\}<\lambda\},
+\]
+then $\max\{u_1,u_2\}\ge\lambda$ everywhere.
+\end{lemma}
+\begin{proof}
+We set $q=(\lambda-\max\{u_1,u_2\})_+$ and $Z=z_1+z_2$, where the $z_i$ are the fields in~\eqref{eq:res}. By duality, $Z\cdot\nabla u_i\ge0$ for both $i$. Thus $Z\cdot\nabla q\le0$ almost everywhere, since the two gradients agree almost everywhere on $\{u_1=u_2\}$. On $\{q>0\}$ we have $-h\Div Z=F_1+F_2-u_1-u_2\ge2q$. For $p>\max\{2,N\}$ we test this inequality with $q^{p-1}\xi_R^p$, where $\xi_R=\xi(\cdot/R)$ and $\xi$ is a smooth nonnegative cutoff equal to one on the Euclidean unit ball. Integrating by parts we obtain
+\[
+ 2\|q\xi_R\|_p^p\le ph\|Z\|_\infty\|q\xi_R\|_p^{p-1}\|\nabla\xi_R\|_p.
+\]
+Since $\|\nabla\xi_R\|_p=R^{N/p-1}\|\nabla\xi\|_p\to0$, we conclude that $q=0$ everywhere by continuity.
+\end{proof}
+
+\begin{lemma}[One-step expansion]\label{lem:layer}
+Suppose that $H$ is a nonempty proper closed set and that $H^c$ is a union of open $\rho$-balls of radius $D>0$. For $A^{-1}\rho\le\sigma\le A\rho$, $|\bar g|\le G$ and $u=J_h(s_H^\sigma+h\bar g)$, we have
+\begin{equation}\label{eq:layer}
+ u(x)<h/D\quad\Longrightarrow\quad
+ \dist_\rho(x,H)\le Ch(G+D^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We set $\lambda=h/D$, $e=Ah(G+(4N+2)/D)$ and $r=\kappa e$, where we shall fix $\kappa>1$ below. Suppose that $u(x)<\lambda$ and $\dist_\rho(x,H)>2r$. On $W_r(x)$ the datum $F=s_H^\sigma+h\bar g$ is at least $r/A-hG>\lambda$. If $r\ge D/4$, Lemma~\ref{lem:ball} gives $u(x)\ge r/A-hG-Nh/r>\lambda$. Thus $r<D/4$. We shall obtain incompatible bounds on the volume of the sublevel in $W_r(x)$ for $\kappa$ large enough.
+
+\smallskip\noindent\emph{Lower bound on the new sublevel.}
+Let $\Sigma=\{u<\lambda\}$ and $V(s)=|\Sigma\cap W_s(x)|$. We claim that
+\begin{equation}\label{eq:density}
+ N|W_1|^{1/N}V(s)^{1-1/N}\le2V'(s)\quad\text{for almost every }s\in(0,r),
+ \qquad V(r)\ge2^{-N}|W_r|.
+\end{equation}
+Indeed, for $q=\min\{1,(\lambda-u)_+/\delta\}$, $\delta>0$, we have $z\cdot\nabla q=-\phi(\nabla q)$ and $\Div z=(u-F)/h<0$ on $\Sigma\cap W_r(x)$. We integrate by parts against $\xi q$, where $\xi$ is nonnegative, Lipschitz and compactly supported in the interior of $W_r(x)$. Since $\rho(z)\le1$, we obtain $\int \xi\phi(\nabla q)\le\int q\phi(\nabla\xi)$ and hence
+\[
+ \int\phi(\nabla(\xi q))\le2\int q\phi(\nabla\xi).
+\]
+We apply the anisotropic Sobolev inequality with constant $N|W_1|^{1/N}$ to the left-hand side. This inequality follows from the Wulff inequality~\cite{FM} and the coarea formula. We let $\delta\downarrow0$ and then choose $\xi$ equal to one on $W_s(x)$ and decreasing linearly in $\rho(\cdot-x)$ to zero over a layer of vanishing width. Since $\phi(\nabla\rho)=1$ almost everywhere, we obtain the first inequality in~\eqref{eq:density}. The function $V$ is absolutely continuous and positive for $s>0$ since $x\in\Sigma$. Integrating the resulting inequality for $V^{1/N}$ gives the second bound.
+
+\smallskip\noindent\emph{Upper bound by disjoint contractions.}
+In each exterior ball, the datum is at least $e/A-hG$ on the concentric closed ball of radius $D-e$. There Lemma~\ref{lem:ball} gives $u\ge e/A-hG-Nh/(D-e)\ge\lambda$. Since $W_r(x)$ is compact and disjoint from $H$, we may cover it by finitely many of the original open balls, with centers $c_1,\ldots,c_m$. Then
+\[
+ \Sigma_r=\Sigma\cap W_r(x)\subset\{D-e<d<D\},\qquad d(y)=\min_i\rho(y-c_i).
+\]
+Among the centers nearest to $y$ we choose the one with smallest index and denote it by $c(y)$. The map $T_t y=c(y)+t(y-c(y))$, $0<t\le1$, preserves this assignment. Indeed,
+\[
+ \rho(T_t y-c_i)\ge\rho(y-c_i)-(1-t)d(y)\ge t d(y),
+\]
+with strict inequality for every earlier index. Thus $d(T_t y)=td(y)$ and the images of distinct cells are disjoint. In particular $|T_t\Sigma_r|=t^N|\Sigma_r|$, also for polyhedral norms. We take $t_j=1-2je/D$, $0\le j\le\lfloor r/(2e)\rfloor$. The sets $T_{t_j}\Sigma_r$ lie in $W_{2r}(x)$ since each point moves by at most $r$. Their distance ranges $(t_j(D-e),t_jD)$ are disjoint. Since $t_j\ge3/4$, we obtain
+\[
+ \frac{r}{2e}(3/4)^N|\Sigma_r|\le |W_{2r}|.
+\]
+Together with~\eqref{eq:density}, this implies $\kappa=r/e\le2(16/3)^N$. We conclude by choosing $\kappa$ larger than this bound.
+\end{proof}
+
+\begin{prop}[Dependence on the mobility]\label{prop:change}
+Under~\eqref{eq:ratio}, for Lipschitz $w$ and all $h,T>0$,
+\begin{equation}\label{eq:mob}
+ \sup_{\R^N\times[0,T]}|S_{h,\psi_1}^{w,0}f-S_{h,\psi_2}^{w,0}f|
+ \le\Lip_\rho f\left(2\sqrt{C\theta T}+C\theta GT\right).
+\end{equation}
+For continuous $w$ the estimate~\eqref{eq:roughmob} holds when $0<\theta\le1$. Both estimates hold for the limiting level functions.
+\end{prop}
+\begin{proof}
+Let $P,Q$ have $\rho$-distance at least $D>0$. We denote by $P',Q'$ their updates with mobilities $\psi_1,\psi_2$ and opposite increments $h\bar g,-h\bar g$, respectively, where $|\bar g|\le G$. We first prove that
+\begin{equation}\label{eq:twogap}
+ \dist_\rho(P',Q')\ge[D-C\theta h(G+D^{-1})]_+ .
+\end{equation}
+We may assume that both phases are nonempty. To apply Lemma~\ref{lem:layer} we enlarge the phases successively to
+\[
+ H=\{\dist_\rho(\cdot,Q)\ge D\},\qquad K=\{\dist_\rho(\cdot,H)\ge D\}.
+\]
+Then $P\subset H$, $Q\subset K$, the distance between $H$ and $K$ is at least $D$, and both complements are unions of open $\rho$-balls of radius $D$. By comparison it suffices to separate the two closed updates of $H,K$.
+
+For $\rho(y)<D$ we translate the second phase by $-y$. The data are
+\[
+ F_1=s_H^{\sigma_1}+h\bar g,\qquad F_2=s_{K-y}^{\sigma_2}-h\bar g.
+\]
+If we use the same metric $\sigma_i$ for both phases, Lemma~\ref{lem:gap} gives
+\[
+ s_H^{\sigma_i}+s_{K-y}^{\sigma_i}\ge (D-\rho(y))/A .
+\]
+On $\{\max\{J_h F_1,J_h F_2\}<h/D\}$ Lemma~\ref{lem:layer} bounds the positive parts of both signed distances in the data by $Ch(G+D^{-1})$. At least one of the distances is nonnegative. If it is the first, we use the preceding inequality with $\sigma_2$ and observe that $s_H^{\sigma_2}\le(1+\theta)s_H^{\sigma_1}$ there. If it is the second, we argue similarly with $\sigma_1$. In either case
+\[
+ F_1+F_2\ge m:=(D-\rho(y))/A-C\theta h(G+D^{-1}).
+\]
+For $m>0$ we apply Lemma~\ref{lem:common} with $\lambda=\min\{h/D,m/2\}$. This excludes a common point of the two closed updates after translation. Varying $y$, we obtain~\eqref{eq:twogap} with a modified constant.
+
+Assume now that $\theta>0$ and set $r=\sqrt{C\theta T}$. As long as the gaps at the beginning of each step are at least $r$, their total loss up to $T$ is bounded by $C\theta T(G+1/r)=C\theta TG+r$. Thus, starting from a gap strictly greater than $2r+C\theta TG$, we keep every gap above $r$. We apply this observation to $\{f\le\lambda\}$ and $\{f>\lambda+\ell\}$ for $\ell$ strictly greater than the right-hand side of~\eqref{eq:mob}. Taking infima of levels and then interchanging the mobilities, we obtain~\eqref{eq:mob}. The case $\theta=0$ is immediate.
+
+For a continuous signal and $0<\theta\le1$, we interpolate $w$ linearly on $n=\lceil1/\theta\rceil$ equal cells of length $a=T/n$. The uniform error is at most $\omega(a)$ and the slope is at most $\omega(a)/a$. Applying~\eqref{eq:contract} twice and~\eqref{eq:mob} to the same interpolant, we obtain
+\[
+ C\Lip_\rho f\left(\omega(a)+\sqrt{\theta T}+
+                   \theta T\,\omega(a)/a\right)
+\]
+as an upper bound. Since $\theta T/2\le a\le\theta T$, this proves~\eqref{eq:roughmob}. By pointwise convergence as $h\downarrow0$, both estimates carry over to the limiting flows.
+\end{proof}
+
+\section{Separation near a Lipschitz interface}\label{app:graph}
+
+We assume $g=0$ and take $f=s_{E_0}$, where $E_0$ is the closure of a bounded Lipschitz domain. In Proposition~\ref{prop:sep} we used two excursions of large opposite slopes. For a Lipschitz interface any fixed positive difference in the rescaled slopes suffices, uniformly on compact families of paths. The reason is that, after rescaling near the boundary, we can compare the two solutions by a translation in the direction of a local graph. We shall use this observation to estimate the probability that an extremum lies in a small interval about zero.
+
+\begin{lemma}[Translation of a Lipschitz subgraph]\label{lem:graph}
+Let $H$ be a closed global Lipschitz subgraph in a direction $e$ normalized by $\sigma(e)=1$, with $e$ pointing outwards. There is $\gamma>0$ depending only on the Lipschitz bound and the norm such that for every $\ell>0$,
+\begin{equation}\label{eq:graph}
+ s_H(y+\ell e)\ge s_H(y)+\gamma\ell,\qquad
+ S^ws_H(y+\ell e,t)\ge S^ws_H(y,t)+\gamma\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use Euclidean coordinates with last unit vector $e/|e|$ and denote by $L$ a Lipschitz bound for the graph. Every perturbation of a point of $H-\ell e$ by a vector of length less than $\ell|e|/(1+L)$ stays in $H$. Thus $\gdist(H-\ell e,H^c)\ge\gamma\ell$ for a uniform $\gamma>0$. By Lemma~\ref{lem:gap}, $s_{H-\ell e}+s_{H^c}\ge\gamma\ell$, which gives the first inequality in~\eqref{eq:graph}. The second follows by translation invariance, order and invariance under addition of constants.
+\end{proof}
+
+\begin{prop}[Separation of closed phases]\label{prop:graphsep}
+Fix a compact family $\K\subset\cpath([0,1])$ and $\eta>0$. There exist $\tau_0,b>0$ and $m_0\in\N$ with the following property. Let $0<\tau<\tau_0$, $r=\sqrt\tau$ and
+\begin{equation}\label{eq:trends}
+ \widehat w_i:=\big[s\mapsto w_i(\tau s)/r\big]\in\K,\qquad
+ \widehat w_1(s)-\widehat w_2(s)=\vartheta s\quad(0\le s\le1),\quad \vartheta\ge\eta .
+\end{equation}
+For $h=\tau/m$, $m\ge m_0$, and $U_{i,h}=S_h^{w_i}f$,
+\begin{equation}\label{eq:buffer}
+ \gdist\big(\{U_{1,h}(\cdot,\tau)\le 2br\},
+            \{U_{2,h}(\cdot,\tau)\ge-2br\}\big)\ge \eta r/2 .
+\end{equation}
+If $w_1-w_2$ is constant after $\tau$, then for $U_i=S^{w_i}f$ and every $t\ge\tau$,
+\begin{equation}\label{eq:graphpropagate}
+ \gdist\big(\{U_1(\cdot,t)\le br\},\{U_2(\cdot,t)\ge-br\}\big)\ge\eta r/2 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+We choose finitely many charts covering the boundary and a common constant $\gamma$ in Lemma~\ref{lem:graph} for their Lipschitz bounds. We set $b=\gamma\eta/32$. If~\eqref{eq:buffer} failed, we could find $\tau_j\downarrow0$, $m_j\to\infty$ and paths as in~\eqref{eq:trends}, with points $x_j,y_j$ in the two indicated sets satisfying $\sigma(x_j-y_j)<\eta r_j/2$, where $r_j=\sqrt{\tau_j}$. We write $h_j=\tau_j/m_j$ and denote the associated level functions by $U_{i,j}$. By~\eqref{eq:disp} and the boundedness of $\K$,
+\[
+ f(x_j)\le Cr_j,\qquad f(y_j)\ge-Cr_j .
+\]
+Since $f$ is $1$-Lipschitz in $\sigma$, both absolute values are $O(r_j)$. We choose $p_j\in\partial E_0$ nearest to $x_j$ in this metric. Passing to a subsequence we may suppose that $p_j\to p\in\partial E_0$ and $(y_j-p_j)/r_j\to y$.
+
+In a fixed chart about $p$ we center at $p_j$ and dilate by $1/r_j$. The resulting graph functions are defined on expanding disks, vanish at the origin and have a common Lipschitz bound. A subsequence converges locally uniformly to a global graph with closed subgraph $H$. Thus
+\begin{equation}\label{eq:blowup}
+ f_j(z)=r_j^{-1}f(p_j+r_jz)\longrightarrow s_H(z)
+ \quad\text{locally uniformly}.
+\end{equation}
+Indeed, the two closed sides of the rescaled boundaries converge locally. For bounded $z$ the nearest points on either side remain bounded since the origin lies on their common boundary. We have kept the ambient norms fixed and used only the Lipschitz bound on the graph.
+
+Dividing~\eqref{eq:res} by $r_j$ and rescaling the divergence, we see that the new time step is $h_j/r_j^2=1/m_j$. The signed distances, the increments and the levels all scale by $1/r_j$. In particular
+\[
+ r_j^{-1}U_{2,j}(p_j+r_jz,\tau_j)=S_{1/m_j}^{\widehat w_{2,j}}f_j(z,1).
+\]
+By compactness, $\widehat w_{2,j}\to\widehat w$ along a further subsequence. In view of~\eqref{eq:blowup}, Proposition~\ref{prop:stab} gives local uniform convergence of the right-hand side to $V=S^{\widehat w}s_H(\cdot,1)$. In particular $V(y)\ge-2b$.
+
+We now translate in the direction $e$ of the limiting graph. Let $\ell=\eta/4$ and $z_j=y_j+r_j\ell e$. Since $\sigma(x_j-z_j)<3\eta r_j/4$ and the difference of the two signals at $\tau_j$ is at least $\eta r_j$,~\eqref{eq:discreteorder} with $M=0$ gives
+\[
+ 2b\ge r_j^{-1}U_{1,j}(x_j,\tau_j)\ge r_j^{-1}U_{2,j}(z_j,\tau_j).
+\]
+Passing to the limit on the right and using~\eqref{eq:graph}, we obtain
+\[
+ 2b\ge V(y+\ell e)\ge V(y)+\gamma\eta/4
+ \ge-2b+\gamma\eta/4>2b .
+\]
+This contradiction proves~\eqref{eq:buffer}.
+
+To propagate the separation we continue the same discrete evolutions past $\tau$. At time $\tau$ we consider the first closed phase at level $2br$ and the complement of the second closed phase at level $-2br$. By~\eqref{eq:levels} they are contained in the respective sets of~\eqref{eq:buffer}. Their subsequent increments are opposite, so Lemma~\ref{lem:gap} preserves the gap. Fix $t\ge\tau$ and a point of each set in~\eqref{eq:graphpropagate}, assuming both sets are nonempty. By local uniform convergence and the margin $br$ in the levels, the points belong to the respective discrete phases at $t$ for all sufficiently large $m$. This proves~\eqref{eq:graphpropagate} without restarting the set evolution at a possibly singular time.
+\end{proof}
+
+\begin{remark}[Perturbation of the paths]\label{rem:uniform}
+For fixed $\tau$,~\eqref{eq:contract} shows that~\eqref{eq:graphpropagate} persists on $[\tau,T]$ with $b/2$ in place of $b$ if either or both paths are perturbed by at most $br/2$ in the uniform norm on $[0,T]$. When $\tau$ varies, the rescaled path error is the original error on $[0,\tau]$ divided by $\sqrt\tau$. In the proof below we fix $\tau$ deterministically before conditioning.
+\end{remark}
+
+\begin{cor}[Extrema in a shrinking interval]\label{cor:small}
+Let $L_D$ denote either the minimum or the maximum over a nonempty deterministic compact set $D\subset\R^N\times(0,\infty)$. For every $\eps,\delta>0$ there exist $b,\tau_0>0$ such that for every $0<\tau<\tau_0$ smaller than all times in $D$,
+\begin{equation}\label{eq:small}
+ \PP\big(|L_DU|\le b\sqrt\tau\big)\le 2\eps+\frac{\delta}{\sqrt{2\pi}} .
+\end{equation}
+The constants can be chosen independently of $D$.
+\end{cor}
+\begin{proof}
+We set $A=B_\tau/\sqrt\tau$, $Z(s)=B_{\tau s}/\sqrt\tau-sA$ on $[0,1]$ and $Y(u)=B_{\tau+u}-B_\tau$. These are independent, with laws of a standard normal, a standard Brownian bridge and a Brownian motion, respectively. We choose a compact set of bridges $\B$ with probability at least $1-\eps$ and $L$ with $\PP(|A|>L)<\eps$. We apply Proposition~\ref{prop:graphsep} with $\eta=\beta\delta$ to the compact family
+\[
+ \K=\{s\mapsto\beta(z(s)+sa): z\in\B,\ |a|\le L\}.
+\]
+For fixed $Z\in\B$ and $Y$, let $U_a$ denote the solution obtained by setting $A=a$. The signal depends continuously on $a$ and the increments after $\tau$ agree. For $a,a'\in[-L,L]$ with $a-a'\ge\delta$,~\eqref{eq:graphpropagate} precludes $U_a\le b\sqrt\tau$ and $U_{a'}\ge-b\sqrt\tau$ at the same point in $D$. Hence the set of parameters in $[-L,L]$ for which $|L_DU_a|\le b\sqrt\tau$ has diameter at most $\delta$. Indeed, if both parameters belonged to this set, we could take a minimizer of $U_a$ in the case of the minimum, or a maximizer of $U_{a'}$ in the case of the maximum. Integrating the normal density over this set of parameters and adding the two excluded probabilities gives~\eqref{eq:small}.
+\end{proof}
+
+In particular, for every $a>0$ we have
+\[
+ \lim_{r\downarrow0}\sup_D\PP\big(|L_DU|\le r\big)=0 ,
+\]
+where the supremum is over all nonempty deterministic compact subsets of $\R^N\times[a,\infty)$. Indeed, given $\eps,\delta>0$, we choose a single $0<\tau<\min\{\tau_0,a\}$. For every $r\le b\sqrt\tau$,~\eqref{eq:small} bounds the supremum by $2\eps+\delta/\sqrt{2\pi}$. Thus the exclusion of an atom at zero in Proposition~\ref{prop:atom} is uniform in $D$ under the present assumptions.
+
+
+\section*{Origin of the results and use of artificial intelligence}
+I began this project in June 2026 with a question suggested by the deterministic theory of crystalline mean curvature flow~\cite{CMP,CMNP}. For a given initial function, at most countably many levels can fatten, but the zero level corresponding to a prescribed initial interface may be one of them. If we keep the initial interface fixed, can we almost surely prevent fattening by adding noise to the forcing?
+
+I explored this question in several stages, providing the relevant mathematical literature and directing the investigation. Earlier attempts with OpenAI's GPT-5.5~Pro, GPT-5.6~Sol, GPT-6~Astra and GPT-6.2~Astra did not lead to a solution of the problem.
+
+In December 2026, GPT-6.3~Astra developed the results and proofs presented in this paper. 
+At that stage, my role was limited to selecting the results to be included and directing their subsequent development and revision. 
+I also used Claude Fable~5.2 and Gemini~4 Carbon in the preparation and revision of the manuscript.
+
+\section*{Formal verification}
+We have formalized Theorems~\ref{th:main}--\ref{th:ext} in Lean~4.37.0
+using Mathlib and Tau Ceti. The formalization defines the flow by the
+pathwise limit of the scheme in Section~\ref{sec:scheme}. In addition
+to the hypotheses of each theorem, the proofs take as explicit
+hypotheses three deterministic results of Chambolle, Morini, Novaga
+and Ponsiglione~\cite[Proposition~3.1 and Theorem~5.7(i)]{CMNP}.
+These are existence of the resolvent for Lipschitz data, comparison
+for the resolvent, and convergence of the deterministic scheme with
+zero driving signal. We have not formalized the proofs of these
+three results. The Lean proofs sometimes differ from those given here.
+In particular, the proof of Theorem~\ref{th:ext}\textup{(iii)} derives
+the tail bounds directly from the discrete evolution of Wulff shapes.
+
+\section*{Acknowledgements}
+This work was supported in part by a grant of access to OpenAI models through the ChatGPT for Academic Researchers program.
+
+\begin{thebibliography}{CMNP}
+\bibitem[ATW]{ATW}
+F.~Almgren, J.~E. Taylor and L.~Wang,
+\emph{Curvature-driven flows: a variational approach},
+SIAM J. Control Optim. \textbf{31} (1993), 387--438.
+
+\bibitem[AFP]{AFP}
+L.~Ambrosio, N.~Fusco and D.~Pallara,
+\emph{Functions of bounded variation and free discontinuity problems},
+Oxford Mathematical Monographs, Oxford University Press, Oxford, 2000.
+
+\bibitem[CMNP]{CMNP}
+A.~Chambolle, M.~Morini, M.~Novaga and M.~Ponsiglione,
+\emph{Existence and uniqueness for anisotropic and crystalline mean curvature flows},
+J. Amer. Math. Soc. \textbf{32} (2019), 779--824.
+
+\bibitem[CMP]{CMP}
+A.~Chambolle, M.~Morini and M.~Ponsiglione,
+\emph{Existence and uniqueness for a crystalline mean curvature flow},
+Comm. Pure Appl. Math. \textbf{70} (2017), 1084--1114.
+\href{https://arxiv.org/abs/1508.03598}{Preprint, arXiv:1508.03598}.
+
+\bibitem[CN08]{CN08}
+A.~Chambolle and M.~Novaga,
+\emph{Implicit time discretization of the mean curvature flow with a discontinuous forcing term},
+Interfaces Free Bound. \textbf{10} (2008), 283--300.
+
+\bibitem[CN15]{CN15}
+A.~Chambolle and M.~Novaga,
+\emph{Existence and uniqueness for planar anisotropic and crystalline curvature flow},
+in \emph{Variational Methods for Evolving Objects}, Adv. Stud. Pure Math. \textbf{67},
+Math. Soc. Japan, Tokyo, 2015, 87--113.
+
+\bibitem[DLN]{DLN}
+N.~Dirr, S.~Luckhaus and M.~Novaga,
+\emph{A stochastic selection principle in case of fattening for curvature flow},
+Calc. Var. Partial Differential Equations \textbf{13} (2001), 405--425.
+
+\bibitem[ES]{ES}
+L.~C. Evans and J.~Spruck,
+\emph{Motion of level sets by mean curvature. I},
+J. Differential Geom. \textbf{33} (1991), 635--681.
+
+\bibitem[FM]{FM}
+I.~Fonseca and S.~M\"uller,
+\emph{A uniqueness proof for the Wulff theorem},
+Proc. Roy. Soc. Edinburgh Sect. A \textbf{119} (1991), 125--136.
+
+\bibitem[GP]{GP}
+Y.~Giga and N.~Po\v z\'ar,
+\emph{Motion by crystalline-like mean curvature: a survey},
+\href{https://doi.org/10.1142/S1664360722300043}{Bull. Math. Sci. \textbf{12} (2022), no.~2, 2230004}.
+
+\bibitem[GP20]{GP20}
+Y.~Giga and N.~Po\v z\'ar,
+\emph{Viscosity solutions for the crystalline mean curvature flow with a nonuniform driving force term},
+\href{https://doi.org/10.1007/s42985-020-00040-0}{SN Partial Differ. Equ. Appl. \textbf{1} (2020), Paper No.~39}.
+
+\bibitem[GY]{GY}
+A.~G\"oing-Jaeschke and M.~Yor,
+\emph{A survey and some generalizations of Bessel processes},
+Bernoulli \textbf{9} (2003), 313--349.
+\href{https://www.maphysto.dk/publications/MPS-RR/2002/8.pdf}{MaPhySto Research Report 2002-8}.
+
+\bibitem[IW]{IW}
+T.~Ilmanen and B.~White,
+\emph{Fattening in mean curvature flow},
+Ars Inveniendi Analytica (2025), Paper No.~4, 32 pp.,
+\href{https://doi.org/10.15781/cybg-mf32}{doi:10.15781/cybg-mf32}.
+
+\bibitem[KK]{KK}
+M.~A. Katsoulakis and A.~T. Kho,
+\emph{Stochastic curvature flows: asymptotic derivation, level set formulation and numerical experiments},
+\href{https://ems.press/journals/ifb/articles/55}{Interfaces Free Bound. \textbf{3} (2001), 265--290}.
+
+\bibitem[LS]{LS}
+P.-L.~Lions and P.~E. Souganidis,
+\emph{The asymptotics of stochastically perturbed reaction-diffusion equations and front propagation},
+C. R. Math. Acad. Sci. Paris \textbf{358} (2020), 931--938.
+
+\bibitem[LSt]{LSt}
+S.~Luckhaus and T.~Sturzenhecker,
+\emph{Implicit time discretization for the mean curvature flow equation},
+\href{https://doi.org/10.1007/BF01205007}{Calc. Var. Partial Differential Equations \textbf{3} (1995), 253--271}.
+
+\bibitem[SY]{SY}
+P.~E. Souganidis and N.~K. Yip,
+\emph{Uniqueness of motion by mean curvature perturbed by stochastic noise},
+Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire \textbf{21} (2004), 1--23.
+\end{thebibliography}
+\end{document}

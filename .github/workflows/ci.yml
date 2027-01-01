@@ -34,7 +34,7 @@ jobs:
           ./tests/verify.sh
 
       - name: Set up the pinned toolchain and Mathlib cache
-        uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
         with:
           lake-package-directory: lean
           auto-config: false
